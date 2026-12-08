@@ -27,8 +27,8 @@
 
   /* Typography — bookish, archaic, warm */
   --font-display: "Spectral", "Fraunces", Georgia, serif;
-  --font-body: "Newsreader", "Source Serif 4", Georgia, serif;
-  --font-ui: "Inter Tight", -apple-system, system-ui, sans-serif;
+  --font-body: "Newsreader Variable", "Source Serif 4", Georgia, serif;
+  --font-ui: "Inter Tight Variable", -apple-system, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Motion — slow, organic */
