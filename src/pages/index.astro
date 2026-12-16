@@ -8,18 +8,13 @@ import { metaDescription } from '../utils/deck';
 import { readingMinutesOf } from '../utils/reading';
 import { CONTENT_TYPE_LABEL, type ContentType } from '../utils/categories';
 import { blogGraph } from '../utils/jsonld';
-import { getCollection } from 'astro:content';
+import ArchiveSky from '../components/ArchiveSky.astro';
+import { publishedPosts, slugIndex, routeSlug as slugOf, themeIdsFor, urlOf } from '../utils/posts';
 import taxonomy from '../content/themes/taxonomy.json';
 import { readFile } from 'node:fs/promises';
 import yaml from 'js-yaml';
 
-const all = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
-// Use Astro's canonical post.slug (matches the URL the [slug].astro getStaticPaths generates)
-const slugOf = (p: any) => p.slug ?? p.id.replace(/\.md$/, '');
-// Frontmatter slug may differ from Astro slug — use frontmatter for sidecar JSON lookups
-const sidecarKey = (p: any) => p.data.slug ?? p.slug ?? p.id.replace(/\.md$/, '');
+const all = await publishedPosts();
 
 // Read Muse picks (hand-curated overrides)
 type StoryEntry = string | { series: string };
@@ -29,6 +24,7 @@ interface MusePicks {
   threads?: string[];
   featured_note?: string;
   start_here?: string[];
+  pair?: { slug: string; quote: string }[];
 }
 let picks: MusePicks = {};
 try {
@@ -36,12 +32,7 @@ try {
 } catch { /* no picks file */ }
 
 // Build a slug-keyed map so picks can use frontmatter slug, astro slug, or filename
-const postBySlug = new Map<string, any>();
-for (const p of all) {
-  if (p.data.slug) postBySlug.set(p.data.slug, p);
-  if ((p as any).slug) postBySlug.set((p as any).slug, p);
-  postBySlug.set(p.id.replace(/\.md$/, ''), p);
-}
+const postBySlug = slugIndex(all);
 const pickToSlug = (s: string) => {
   const p = postBySlug.get(s);
   return p ? slugOf(p) : null;
@@ -102,34 +93,21 @@ const activeThemes = (picks.threads?.length
 
 const featuredNote = picks.featured_note?.trim() || null;
 
-// "Start here": a few doorways for first-time readers. Hand-picked via
-// muse-picks.yaml `start_here`, else the first stories (series → part one).
-const startHere: any[] = [];
-if (picks.start_here?.length) {
-  for (const s of picks.start_here) { const p = postBySlug.get(s); if (p) startHere.push(p); }
-} else {
-  for (const entry of picks.stories ?? []) {
-    if (typeof entry === 'string') { const p = postBySlug.get(entry); if (p) startHere.push(p); }
-    else if (entry?.series) {
-      const first = all.filter((p) => p.data.series === entry.series).sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0))[0];
-      if (first) startHere.push(first);
-    }
-  }
-}
-const startHereItems = [...new Set(startHere)].slice(0, 4);
+const startHereItems = [...new Set(picks.start_here ?? [])].flatMap(slug => {
+  const post = postBySlug.get(slug);
+  return post ? [post] : [];
+}).slice(0, 4);
+const pair = (picks.pair ?? []).flatMap(({ slug, quote }) => {
+  const post = postBySlug.get(slug);
+  return post?.body.includes(quote) ? [{ post, quote }] : [];
+});
 
 // ── Lines through the archive: posts per thread per year ──
 // Every thread's posts bucketed by year on a true, linear axis, so the reader sees
 // when each one ran, where it peaked, and what came back after the quiet years.
-const validThemeIds = new Set<string>((taxonomy as any).themes.map((t: any) => t.id));
-const sidecarMods = import.meta.glob('../content/themes/*.json', { eager: true });
 const themeDates = new Map<string, number[]>();
-for (const mod of Object.values(sidecarMods)) {
-  const sc = (mod as any).default;
-  if (!sc || !Array.isArray(sc.themeIds)) continue; // skip taxonomy.json
-  const post = postBySlug.get(sc.slug);
-  if (!post) continue;
-  for (const id of new Set<string>(sc.themeIds.filter((id: string) => validThemeIds.has(id)))) {
+for (const post of all) {
+  for (const id of new Set(themeIdsFor(post))) {
     if (!themeDates.has(id)) themeDates.set(id, []);
     themeDates.get(id)!.push(post.data.pubDate.valueOf());
   }
@@ -139,169 +117,54 @@ const lastYear = Math.max(...yearsWithPosts);
 const threads = threadSeries((taxonomy as any).themes, themeDates, firstYear, lastYear);
 const quietYears = archiveYears.filter((y) => y.count === 0).map((y) => y.year);
 
-// Theme ids for both chronological Latest and Muse's resurfaced selections.
-const themeIdsByPostSlug: Record<string, string[]> = {};
-const themedSlugs = [...new Set([...latestPosts.map(slugOf), ...musePostSlugs])];
-for (const s of themedSlugs) {
-  const p = postBySlug.get(s);
-  if (!p) { themeIdsByPostSlug[s] = []; continue; }
-  try {
-    const sc = await import(`../content/themes/${sidecarKey(p)}.json`);
-    themeIdsByPostSlug[s] = sc.default.themeIds ?? [];
-  } catch {
-    themeIdsByPostSlug[s] = [];
-  }
-}
-
-// Hero terminal: `ls -lt` rows for the latest posts + tmux status-bar stats.
-const lsDate = (d: Date) => d.toLocaleDateString('en', { month: 'short', day: '2-digit', timeZone: 'UTC' });
-const heroRows = latestPosts.map((post: any) => ({
-  url: `/blog/${slugOf(post)}/`,
-  title: post.data.title,
-  date: post.data.pubDate as Date,
-  type: CONTENT_TYPE_LABEL[(post.data.contentType ?? 'reflection') as ContentType].toLowerCase(),
-  minutes: readingMinutesOf(post.body),
-  comment: metaDescription(post.data.description, post.body, 120),
-  tags: (themeIdsByPostSlug[slugOf(post)] ?? []).slice(0, 2).filter((id) => themesById.has(id)),
-}));
-const lastWrite = latestPosts[0] ? lsDate(latestPosts[0].data.pubDate).toLowerCase() : '';
+const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsFor(p)]));
 ---
-<Layout wide signal title="Hologram Thoughts — an archive of attention by Matthew Williamson" description={`${all.length} essays, stories and poems from ${Math.min(...yearsWithPosts)}–${Math.max(...yearsWithPosts)} on consciousness, Buddhist practice, fatherhood, mythology, code and the strange edges of culture — connected by recurring threads.`} jsonLd={blogGraph({ posts: all.slice(0, 12).map((p) => ({ title: p.data.title, url: `https://hologramthoughts.com/blog/${slugOf(p)}/`, datePublished: p.data.pubDate.toISOString() })) })}>
-  <section class="home-hero" aria-labelledby="home-title" data-signal-zone>
+<Layout wide title="Hologram Thoughts — an archive of attention by Matthew Williamson" description={`${all.length} essays, stories and poems from ${Math.min(...yearsWithPosts)}–${Math.max(...yearsWithPosts)} on consciousness, Buddhist practice, fatherhood, mythology, code and the strange edges of culture — connected by recurring threads.`} jsonLd={blogGraph({ posts: all.slice(0, 12).map((p) => ({ title: p.data.title, url: `https://hologramthoughts.com/blog/${slugOf(p)}/`, datePublished: p.data.pubDate.toISOString() })) })}>
+  <section class="home-hero" aria-labelledby="home-title">
     <div class="hero-copy">
-      <p class="terminal-line" aria-hidden="true">
-        <span class="prompt-user">archive@hologram</span><span class="prompt-faint">:</span><span class="prompt-path">~</span><span class="prompt-faint">$</span>
-        <span class="term-cmd-wrap">
-          <span class="term-ghost">replay ./archive --era 2006..2026</span>
-          <span class="term-cmd"><span data-tw-cmd>replay ./archive --era 2006..2026</span><span class="term-mini-caret" data-cmd-caret></span></span>
-        </span>
-      </p>
-      <h1 id="home-title" class="hero-title" data-hero-title>
-        <span class="prismatic">An archive</span>
-        <span>of attention.<span class="hero-caret" aria-hidden="true"></span></span>
-      </h1>
-      <p class="hero-intro" data-hero-reveal>
-        Twenty years of writing on consciousness, dharma, fatherhood, code, and the strange edges of culture—kept here so it doesn’t get lost in the scroll.
-      </p>
-      <div class="hero-actions" data-hero-reveal>
-        {heroRows[0] && (
-          <a href={heroRows[0].url} class="cmd-btn is-primary">
-            <span class="cmd-sigil" aria-hidden="true">$</span> read --latest <kbd aria-hidden="true">↵</kbd>
-          </a>
-        )}
-        <a href="#understory" class="cmd-btn">
-          <span class="cmd-sigil" aria-hidden="true">$</span> explore --threads
-        </a>
+      <p class="byline">Matthew Williamson <span> / </span> {firstYear}–{lastYear}</p>
+      <h1 id="home-title">An archive<br/><em>of attention.</em></h1>
+      <p class="intro">Essays, stories, and poems on consciousness, Buddhist practice, fatherhood, and code.</p>
+      <div class="actions">
+        <a href={urlOf(latestPosts[0])}>Read the latest →</a>
+        <a href="#understory">Follow a thread ↓</a>
       </div>
     </div>
-
-    <!-- The live index, as a terminal pane running `ls -lt`. -->
-    <aside id="latest" class="term-window console" aria-labelledby="latest-title">
-      <div class="tw-bar" aria-hidden="true">
-        <span class="tw-dots"><i></i><i></i><i></i></span>
-        <span class="tw-name">~/archive — zsh</span>
-        <span class="tw-size">80×24</span>
-      </div>
-      <div class="tw-body">
-        <h2 id="latest-title" class="visually-hidden">Latest writing</h2>
-        <p class="tw-line tw-cmdline" aria-hidden="true" data-stream>
-          <span class="tw-ps">$</span> ls -lt ./archive <span class="tw-faint">| head -{heroRows.length}</span>
-        </p>
-        <ol class="tw-list">
-          {heroRows.map((row) => (
-            <li class="tw-line" data-stream>
-              <a href={row.url} class="tw-entry">
-                <span class="tw-meta">
-                  <time datetime={row.date.toISOString()}>{lsDate(row.date)}</time>
-                  <span class="tw-type">{row.type}</span>
-                  <span class="tw-min">{row.minutes}m</span>
-                </span>
-                <span class="tw-title">{row.title}</span>
-                <span class="tw-comment"><span aria-hidden="true">#</span>{row.comment}</span>
-                {row.tags.length > 0 && (
-                  <span class="tw-tags">{row.tags.map((id) => <span>#{id}</span>)}</span>
-                )}
-              </a>
-            </li>
-          ))}
-        </ol>
-        <a class="tw-line tw-prompt" href="/archive/" data-stream>
-          <span class="tw-ps" aria-hidden="true">$</span> cd archive/<span class="tw-cursor" aria-hidden="true"></span>
-          <span class="tw-hint">every post <span aria-hidden="true">↵</span></span>
-        </a>
-      </div>
-    </aside>
-
-    <!-- tmux status bar: session + windows on the left (they navigate), stats right. -->
-    <nav class="tmux-bar" aria-label="Archive status" data-hero-reveal>
-      <span class="tm-session">archive</span>
-      <a class="tm-win is-current" href="#latest" aria-current="true">0:replay*</a>
-      <a class="tm-win" href="#understory">1:threads</a>
-      <a class="tm-win" href="/archive/">2:archive</a>
-      <span class="tm-spacer"></span>
-      <span class="tm-stat"><b>{all.length}</b> posts</span>
-      <span class="tm-stat"><b>{threads.length}</b> threads</span>
-      <span class="tm-stat tm-years"><b>{firstYear}</b>→<b>{lastYear}</b></span>
-      <span class="tm-clock">last write {lastWrite}</span>
-    </nav>
+    <ArchiveSky posts={all} />
   </section>
-  <script is:inline>
-    // Type one short command, reveal the literary headline, then let the terminal
-    // pane print its `ls` output line by line. Full text remains in the HTML for
-    // SEO/no-JS and reduced-motion visitors (nothing is hidden unless JS runs).
-    (() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const cmd = document.querySelector('[data-tw-cmd]');
-      const cmdCaret = document.querySelector('[data-cmd-caret]');
-      const title = document.querySelector('[data-hero-title]');
-      const reveals = document.querySelectorAll('[data-hero-reveal]');
-      const stream = document.querySelectorAll('[data-stream]');
-      if (!cmd || !cmdCaret || !title) return;
-      const cmdText = cmd.textContent;
-      cmd.textContent = '';
-      title.classList.add('reveal-pending');
-      reveals.forEach((el) => el.classList.add('reveal-pending'));
-      stream.forEach((el) => el.classList.add('stream-pending'));
-      const events = [];
-      let t = 120;
-      events.push([t, () => cmdCaret.classList.add('caret-typing')]);
-      for (let k = 0; k < cmdText.length; k++) {
-        t += 18 * (0.72 + Math.random() * 0.55);
-        const n = k + 1;
-        events.push([t, () => { cmd.textContent = cmdText.slice(0, n); }]);
-      }
-      events.push([t += 80, () => cmdCaret.classList.remove('caret-typing')]);
-      events.push([t += 80, () => {
-        title.classList.remove('reveal-pending');
-        title.classList.add('revealed');
-      }]);
-      // The headline types itself (CSS steps, ~1.06s); then the rest arrives.
-      events.push([t += 1100, () => reveals.forEach((el) => el.classList.remove('reveal-pending'))]);
-      // Then the terminal pane prints its output, one line at a time.
-      t += 200;
-      stream.forEach((el) => events.push([t += 110, () => el.classList.remove('stream-pending')]));
 
-      const startAt = performance.now();
-      let idx = 0;
-      let tid = 0;
-      let rid = 0;
-      const step = () => {
-        clearTimeout(tid);
-        cancelAnimationFrame(rid);
-        const elapsed = performance.now() - startAt;
-        while (idx < events.length && events[idx][0] <= elapsed) events[idx++][1]();
-        if (idx < events.length) {
-          rid = requestAnimationFrame(step);
-          tid = setTimeout(step, 150);
-        }
-      };
-      step();
-    })();
-  </script>
+  <section class="latest" id="latest" aria-labelledby="latest-title">
+    <header><h2 id="latest-title">Latest writing</h2><a href="/archive/">All {all.length} pieces →</a></header>
+    <div class="recent">
+      {latestPosts.map(post => (
+        <a href={urlOf(post)}>
+          <span>
+            <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+            · {CONTENT_TYPE_LABEL[(post.data.contentType ?? 'reflection') as ContentType]} · {readingMinutesOf(post.body)} min
+          </span>
+          <h3>{post.data.title}</h3>
+          <p>{metaDescription(post.data.description, post.body, 144)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {startHereItems.length === 0 && pair.length === 2 && (
+    <section class="pair" aria-labelledby="pair-title">
+      <h2 id="pair-title">Then &amp; now</h2>
+      {pair.map(({ post, quote }) => (
+        <a href={urlOf(post)}>
+          <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.getUTCFullYear()}</time>
+          <blockquote>“{quote}”</blockquote>
+          <span>{post.data.title} →</span>
+        </a>
+      ))}
+    </section>
+  )}
 
   {startHereItems.length > 0 && (
     <section class="start-here" aria-labelledby="start-title">
-      <div class="section-label"><h2 id="start-title">start here</h2><p>four doorways into twenty years</p></div>
+      <div class="section-label"><h2 id="start-title">start here</h2></div>
       <ul>
         {startHereItems.map((p) => <li><PostCard post={p} label={p.data.series ? `${p.data.series} · part 1` : undefined} /></li>)}
       </ul>
@@ -312,7 +175,7 @@ const lastWrite = latestPosts[0] ? lsDate(latestPosts[0].data.pubDate).toLowerCa
     <div class="year-intro">
       <p class="section-kicker">Twenty years in the archive</p>
       <h2 id="years-title">Find the year you remember.</h2>
-      <p>Every year is a doorway. Follow chronology, then let the threads take over.</p>
+      <p>Choose a year to see what I was writing then.</p>
     </div>
     <div class="year-rail-shell">
       <div class="year-rail" aria-label="Browse archive by year" data-year-rail>
@@ -380,250 +243,43 @@ const lastWrite = latestPosts[0] ? lsDate(latestPosts[0].data.pubDate).toLowerCa
 
 <style>
   .home-hero {
-    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
-    gap: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 5.5rem);
+    grid-template-columns: 44% 56%;
     align-items: center;
-    min-height: min(690px, calc(100vh - 8rem));
-    padding: clamp(2rem, 6vw, 5.5rem) 0;
-    isolation: isolate;
+    padding: var(--space-m) 0 var(--space-xl);
   }
-  .home-hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: min(760px, 76vw);
-    height: min(640px, 70vw);
-    left: -20%;
-    top: -7%;
-    background:
-      radial-gradient(circle at 50% 44%, color-mix(in oklch, var(--color-blue) 16%, transparent), transparent 48%),
-      radial-gradient(circle at 72% 64%, color-mix(in oklch, var(--color-cyan) 8%, transparent), transparent 40%);
-    filter: blur(24px);
-    opacity: 0.92;
-    pointer-events: none;
-  }
-  .hero-copy { min-width: 0; }
-  .terminal-line {
-    margin: 0 0 1.8rem;
-    min-width: 0;
-    color: var(--color-ink-soft);
-    font: clamp(0.68rem, 1.2vw, 0.8rem) var(--font-mono);
-    white-space: nowrap;
-  }
-  .prompt-user { color: var(--color-green); }
-  .prompt-path { color: var(--color-blue); }
-  .prompt-faint { color: var(--color-ink-faint); }
-  .term-cmd-wrap { position: relative; display: inline-block; }
-  .term-ghost { visibility: hidden; white-space: pre; }
-  .term-cmd { position: absolute; left: 0; top: 0; color: var(--color-ink-soft); white-space: pre; }
-  .term-mini-caret {
-    display: inline-block;
-    width: 0.55ch;
-    height: 1em;
-    margin-left: 0.12ch;
-    transform: translateY(0.18em);
-    background: var(--color-green);
-    opacity: 0;
-  }
-  .term-mini-caret.caret-typing { opacity: 1; }
-  /* The headline is the output of `replay`: monospace, the same family as the
-     wordmark, keeping the prismatic gradient on the first line. */
-  .hero-title {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    /* Sized so "of attention." + cursor (≈14.2 cells at 0.555em) fits the
-       left column at every width; the max matches the column's 1152px cap. */
-    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.045em;
-  }
-  /* fit-content so each line is exactly its characters wide: in a monospace
-     face a steps(N) clip-path wipe then reveals one character per step, which
-     is genuine typing rather than a blur-in. */
-  .hero-title > span { display: block; width: fit-content; white-space: nowrap; }
-  .hero-title > span:last-child { color: var(--color-ink); }
-  .hero-title.reveal-pending { opacity: 0; }
-  .hero-title.revealed > span:first-child { animation: type-line 420ms steps(10, end) both; }
-  .hero-title.revealed > span:last-child { animation: type-line 600ms steps(14, end) 460ms both; }
-  @keyframes type-line {
-    from { clip-path: inset(-0.2em 100% -0.2em 0); }
-    to { clip-path: inset(-0.2em -0.5em -0.2em 0); }
-  }
-  /* A block cursor exactly one character cell wide. */
-  .hero-caret {
-    display: inline-block;
-    width: 1ch;
-    height: 0.86em;
-    margin-left: 0.08ch;
-    transform: translateY(0.1em);
-    background: var(--color-green);
-    box-shadow: 0 0 10px color-mix(in oklch, var(--color-green) 35%, transparent);
-  }
-  /* A big block blinking forever beside the pane is hard to ignore. Blink a few
-     times once the line has typed (~1.06s), then hold steady. No JS or reduced
-     motion: steady from the start. */
-  .hero-title.revealed .hero-caret { animation: hero-blink 1.06s steps(1) 1.1s 3; }
-  @keyframes hero-blink {
-    0%, 50% { opacity: 1; }
-    50.01%, 100% { opacity: 0; }
-  }
-  .hero-intro {
-    max-width: 52ch;
-    margin: 1.75rem 0 0;
-    color: var(--color-ink-soft);
-    font: clamp(0.92rem, 1.3vw, 1.02rem)/1.75 var(--font-mono);
-  }
-  [data-hero-reveal] { transition: opacity 520ms var(--ease-grow), transform 520ms var(--ease-grow); }
-  [data-hero-reveal].reveal-pending { opacity: 0; transform: translateY(8px); }
-  /* Commands as keys: bordered, mono, with a `$` sigil. Primary carries the ↵. */
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .cmd-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-s);
-    background: color-mix(in oklch, var(--color-console) 70%, transparent);
-    color: var(--color-ink);
-    font: 0.82rem var(--font-mono);
-    text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease-grow), background var(--dur-fast) var(--ease-grow), color var(--dur-fast) var(--ease-grow);
-  }
-  .cmd-sigil { color: var(--color-green); }
-  .cmd-btn kbd {
-    padding: 0.05rem 0.35rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 4px;
-    color: var(--color-ink-faint);
-    font: 0.72rem var(--font-mono);
-  }
-  .cmd-btn.is-primary {
-    border-color: color-mix(in oklch, var(--color-green) 55%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-green) 12%, transparent), 0 0 22px -6px color-mix(in oklch, var(--color-green) 40%, transparent);
-  }
-  .cmd-btn:hover, .cmd-btn:focus-visible {
-    border-color: var(--color-cyan);
-    background: color-mix(in oklch, var(--color-cyan) 9%, var(--color-console));
+  .byline, .recent span, .latest header a {
+    font: var(--step--1) var(--font-mono);
     color: var(--color-cyan);
   }
-  .cmd-btn:hover kbd { color: var(--color-cyan); border-color: color-mix(in oklch, var(--color-cyan) 50%, transparent); }
-
-  /* ── Terminal pane (material from global .console) ─────────────────────── */
-  .term-window { min-width: 0; padding: 0; }
-  .tw-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid rgba(192, 202, 245, 0.07);
-    background: color-mix(in oklch, var(--color-bg-soft) 55%, transparent);
-    color: var(--color-ink-faint);
-    font: 0.7rem var(--font-mono);
-  }
-  .tw-dots { display: inline-flex; gap: 6px; }
-  .tw-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border-strong); }
-  .tw-dots i:nth-child(1) { background: color-mix(in oklch, var(--color-magenta-hot) 70%, var(--color-console)); }
-  .tw-dots i:nth-child(2) { background: color-mix(in oklch, var(--color-amber) 70%, var(--color-console)); }
-  .tw-dots i:nth-child(3) { background: color-mix(in oklch, var(--color-green) 70%, var(--color-console)); }
-  .tw-name { flex: 1; text-align: center; color: var(--color-ink-soft); }
-  .tw-body { padding: clamp(1rem, 2.4vw, 1.5rem); font-family: var(--font-mono); }
-  .tw-line { transition: opacity 160ms steps(2, end); }
-  .tw-line.stream-pending { opacity: 0; }
-  .tw-cmdline { margin: 0 0 0.9rem; color: var(--color-ink); font-size: 0.8rem; }
-  .tw-ps { color: var(--color-green); }
-  .tw-faint { color: var(--color-ink-faint); }
-  .tw-list { margin: 0; padding: 0; list-style: none; }
-  .tw-list li + li { margin-top: 0.15rem; }
-  .tw-entry {
-    display: grid;
-    gap: 0.2rem;
-    margin-inline: -0.6rem;
-    padding: 0.7rem 0.6rem;
-    border-left: 2px solid transparent;
-    border-radius: 0 6px 6px 0;
-    color: var(--color-ink);
-    text-decoration: none;
-    transition: background var(--dur-fast) var(--ease-grow), border-color var(--dur-fast) var(--ease-grow);
-  }
-  .tw-entry:hover, .tw-entry:focus-visible {
-    background: color-mix(in oklch, var(--color-blue) 8%, transparent);
-    border-left-color: var(--color-cyan);
-  }
-  .tw-meta { display: flex; gap: 0.9rem; font-size: 0.7rem; text-transform: lowercase; }
-  .tw-meta time, .tw-min { color: var(--color-amber-bright); }
-  .tw-type { color: var(--color-magenta); }
-  .tw-title { color: var(--color-ink); font: 500 clamp(1rem, 1.6vw, 1.12rem)/1.3 var(--font-mono); letter-spacing: -0.01em; }
-  .tw-entry:hover .tw-title, .tw-entry:focus-visible .tw-title { color: var(--color-cyan); }
-  /* Description reads as a code comment: dim, italic serif. */
-  .tw-comment {
-    display: -webkit-box;
-    overflow: hidden;
-    /* ink-faint alone is ~4.1:1 on the console; this mix clears 4.5:1. */
-    color: color-mix(in oklch, var(--color-ink-soft) 72%, var(--color-ink-faint));
-    font: italic 0.92rem/1.45 var(--font-body);
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-  .tw-comment > span { margin-right: 0.15em; color: var(--color-ink-faint); font: normal 0.8rem var(--font-mono); }
-  .tw-tags { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; color: var(--color-green); font-size: 0.68rem; }
-  .tw-prompt {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    margin-top: 0.7rem;
-    color: var(--color-ink);
-    font-size: 0.8rem;
-    text-decoration: none;
-  }
-  /* Unfocused-terminal cursor: hollow and steady (the headline caret is the one that blinks). */
-  .tw-cursor { display: inline-block; width: 0.6em; height: 1.15em; border: 1.5px solid var(--color-green); opacity: 0.8; }
-  .tw-hint { margin-left: auto; color: var(--color-ink-soft); font-size: 0.7rem; }
-  .tw-prompt:hover, .tw-prompt:focus-visible { color: var(--color-cyan); }
-  .tw-prompt:hover .tw-cursor { background: var(--color-green); }
-  .tw-prompt:hover .tw-hint { color: var(--color-cyan); }
-
-  /* ── tmux status bar ─────────────────────────────────────────────────────
-     Powerline segments drawn with clip-path chevrons (no patched font). */
-  .tmux-bar {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: stretch;
-    min-height: 30px;
-    overflow: hidden;
-    border-radius: 6px;
-    background: var(--color-console);
-    border: 1px solid rgba(192, 202, 245, 0.06);
-    font: 0.7rem/1 var(--font-mono);
-  }
-  .tmux-bar > * { display: inline-flex; align-items: center; white-space: nowrap; }
-  .tm-session {
-    padding: 0 1.2rem 0 0.8rem;
-    background: var(--color-blue);
-    color: var(--color-bg);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
-  }
-  .tm-win { padding: 0 0.75rem; color: var(--color-ink-soft); text-decoration: none; }
-  .tm-win.is-current { color: var(--color-ink); }
-  .tm-win:hover, .tm-win:focus-visible { color: var(--color-cyan); }
-  .tm-spacer { flex: 1; }
-  .tm-stat { padding: 0 0.75rem; color: var(--color-ink-soft); border-left: 1px solid var(--color-border); }
-  .tm-stat b { color: var(--color-amber-bright); font-weight: 400; margin-right: 0.3em; }
-  .tm-stat b + b { margin-left: 0.3em; }
-  .tm-clock {
-    padding: 0 0.85rem 0 1.3rem;
-    background: color-mix(in oklch, var(--color-magenta) 85%, var(--color-console));
-    color: var(--color-bg);
-    font-weight: 500;
-    clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+  .byline span { color: var(--color-magenta); margin-inline: .25rem; }
+  h1 { margin: var(--space-m) 0; font: 400 clamp(3rem, 7.45vw, 5.8rem)/.97 var(--font-display); letter-spacing: -.06em; }
+  h1 em { color: var(--color-magenta); }
+  .intro { max-width: 24rem; margin: 0; font: var(--step-1)/1.42 var(--font-body); color: var(--color-ink-soft); }
+  .actions { display: flex; gap: var(--space-m); align-items: center; margin-top: var(--space-l); flex-wrap: wrap; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-cyan); font: 500 1rem var(--font-ui); text-decoration: none; }
+  .actions a:first-child { background: var(--color-cyan); color: var(--color-bg); border-radius: 6px; padding: 0 var(--space-s); }
+  .actions a:first-child:hover { background: var(--color-ink); }
+  .actions a:last-child:hover, .latest header a:hover { text-decoration: underline; }
+  .latest { border-block: 1px solid var(--color-border-strong); padding-block: var(--space-m) var(--space-l); }
+  .latest header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-m); }
+  .latest h2 { font-size: var(--step-2); margin: 0; }
+  .latest a { text-decoration: none; }
+  .recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-l); }
+  .recent span { color: var(--color-ink-soft); font-size: var(--step--2); }
+  .recent time { color: var(--color-amber); }
+  .recent h3 { margin: .6rem 0; font-size: var(--step-1); line-height: 1.15; text-wrap: balance; }
+  .recent a:hover h3 { color: var(--color-cyan); }
+  .recent p { color: var(--color-ink-soft); font: 1.09rem/1.45 var(--font-body); margin: 0; }
+  @media (max-width: 800px) {
+    .home-hero { grid-template-columns: 1fr; gap: var(--space-s); padding-bottom: var(--space-m); }
+    .home-hero :global(figure) { width: min(100%, 32rem); margin: auto; }
+    h1 { font-size: clamp(3rem, 14vw, 5rem); margin: var(--space-s) 0; }
+    .intro { max-width: 32rem; }
+    .actions { gap: var(--space-s); margin-top: var(--space-s); }
+    .actions a { font-size: .92rem; }
+    .recent { grid-template-columns: 1fr; gap: var(--space-m); }
+    .latest header { margin-bottom: var(--space-s); }
   }
 
   .section-kicker {
@@ -729,6 +385,15 @@ const lastWrite = latestPosts[0] ? lsDate(latestPosts[0].data.pubDate).toLowerCa
     75% { transform: translateX(5px); }
   }
 
+  .pair { margin-top: var(--space-xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m) var(--space-xl); }
+  .pair h2 { grid-column: 1 / -1; font-size: var(--step-2); margin: 0; }
+  .pair a { text-decoration: none; display: flex; flex-direction: column; align-items: start; }
+  .pair time { display: flex; align-items: center; gap: var(--space-s); width: 100%; color: var(--color-amber); font: var(--step--1) var(--font-mono); }
+  .pair time::after { content: ""; height: 1px; flex: 1; background: var(--color-border-strong); }
+  .pair blockquote { margin: var(--space-s) 0; color: var(--color-ink); font: italic var(--step-2)/1.3 var(--font-display); text-wrap: balance; }
+  .pair span { margin-top: auto; font: var(--step--1) var(--font-mono); color: var(--color-cyan); }
+  .pair a:hover span { text-decoration: underline; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
   .start-here { margin: var(--space-l) 0 var(--space-xl); }
   .start-here .section-label h2 { font-family: var(--font-mono); font-weight: 500; }
   .start-here ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
@@ -764,27 +429,7 @@ const lastWrite = latestPosts[0] ? lsDate(latestPosts[0].data.pubDate).toLowerCa
   .understory-heading h2 { margin: 0.25rem 0 0; font-size: clamp(2rem, 4vw, 3.25rem); }
   .understory-heading > p:last-child { margin: 0.85rem 0 0; color: var(--color-ink-soft); font-size: 0.95rem; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-caret { animation: none; opacity: 1; }
-    .hero-title.reveal-pending,
-    [data-hero-reveal].reveal-pending { opacity: 1; transform: none; filter: none; }
-    .tw-line.stream-pending { opacity: 1; }
-  }
-  @media (max-width: 900px) {
-    .home-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 2.5rem; }
-    .term-window { max-width: 42rem; }
-    .tm-win:not(.is-current) { display: none; }
-  }
   @media (max-width: 620px) {
-    .home-hero { gap: 2.2rem; padding-bottom: 2rem; }
-    .terminal-line { overflow: hidden; margin-bottom: 1.35rem; }
-    .hero-title { font-size: clamp(2rem, 10.4vw, 3.4rem); }
-    .hero-intro { margin-top: 1.35rem; font-size: 0.9rem; }
-    .hero-actions { margin-top: 1.25rem; }
-    .term-window { margin-inline: -0.25rem; }
-    .tw-size, .tm-win { display: none; }
-    .tw-comment { -webkit-line-clamp: 1; }
-    .tm-years { display: none; }
     .year-doorway { margin-inline: -1.25rem; padding-inline: 1.25rem; }
     .year-intro { grid-template-columns: 1fr; gap: 0.6rem; }
     .year-intro .section-kicker { grid-column: auto; }

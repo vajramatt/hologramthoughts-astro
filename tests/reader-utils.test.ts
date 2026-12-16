@@ -47,7 +47,7 @@ describe('metaDescription', () => {
 });
 
 describe('archive filters', () => {
-  const row = { type: 'poetry', cats: ['creative-writing'], text: 'the emptying impermanence inner peace' };
+  const row = { minutes: 3, year: '2015', type: 'poetry', cats: ['creative-writing'], text: 'the emptying impermanence inner peace' };
   it('matches with no filters', () => expect(matchesFilters(row, EMPTY_FILTERS)).toBe(true));
   it('filters by type', () => {
     expect(matchesFilters(row, { ...EMPTY_FILTERS, type: 'poetry' })).toBe(true);
@@ -57,12 +57,26 @@ describe('archive filters', () => {
     expect(matchesFilters(row, { ...EMPTY_FILTERS, cat: 'creative-writing' })).toBe(true);
     expect(matchesFilters(row, { ...EMPTY_FILTERS, cat: 'other' })).toBe(false);
   });
+  it('combines year and reading time with older search links', () => {
+    const f = parseFilters('?year=2015&length=short&q=inner');
+    expect(matchesFilters(row, f)).toBe(true);
+    expect(matchesFilters({ ...row, year: '2016' }, f)).toBe(false);
+    expect(matchesFilters(row, parseFilters('?q=inner'))).toBe(true);
+    expect(isFiltered(parseFilters('?length=long'))).toBe(true);
+  });
+  it.each([[3, 'short'], [4, 'medium'], [10, 'medium'], [11, 'long']] as const)(
+    'puts %i minutes in exactly one range', (minutes, range) => {
+      expect(['short', 'medium', 'long'].filter(length =>
+        matchesFilters({ ...row, minutes }, { ...EMPTY_FILTERS, length })
+      )).toEqual([range]);
+    }
+  );
   it('requires every text term', () => {
     expect(matchesFilters(row, { ...EMPTY_FILTERS, q: 'Inner  EMPTY' })).toBe(true);
     expect(matchesFilters(row, { ...EMPTY_FILTERS, q: 'inner dragon' })).toBe(false);
   });
   it('round-trips through the URL', () => {
-    const f = { type: 'story', cat: 'other', q: 'fire water' };
+    const f = { type: 'story', cat: 'other', year: '2015', length: 'short', q: 'fire water' };
     expect(parseFilters(serializeFilters(f))).toEqual(f);
     expect(serializeFilters(EMPTY_FILTERS)).toBe('');
     expect(isFiltered(EMPTY_FILTERS)).toBe(false);

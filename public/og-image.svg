@@ -1,89 +1,84 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Hologram Thoughts — An archive of attention by Matthew Williamson</title>
   <defs>
-    <!-- Wordmark shimmer — same family as .wordmark: blue → cyan → magenta → cyan → blue -->
-    <linearGradient id="wordmark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7aa2f7"/>
-      <stop offset="30%" stop-color="#7dcfff"/>
-      <stop offset="55%" stop-color="#bb9af7"/>
-      <stop offset="80%" stop-color="#7dcfff"/>
-      <stop offset="100%" stop-color="#7aa2f7"/>
-    </linearGradient>
-
-    <!-- Soft cyan bloom behind the wordmark -->
-    <radialGradient id="bloom" cx="42%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#7dcfff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#7dcfff" stop-opacity="0"/>
+    <radialGradient id="glow">
+      <stop stop-color="#bb9af7" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- CRT scanfield — hairline raster, 3px period -->
-    <pattern id="scan" x="0" y="0" width="4" height="3" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#c0caf5" fill-opacity="0.045"/>
+    <linearGradient id="moon" x2="0" y2="1">
+      <stop stop-color="#c0caf5"/>
+      <stop offset=".52" stop-color="#bb9af7"/>
+      <stop offset="1" stop-color="#ff9e64"/>
+    </linearGradient>
+    <linearGradient id="ridge">
+      <stop stop-color="#7dcfff"/>
+      <stop offset=".7" stop-color="#bb9af7"/>
+      <stop offset="1" stop-color="#7aa2f7"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="905" cy="258" r="139"/></clipPath>
+    <clipPath id="lake"><rect width="1200" height="493"/></clipPath>
+    <pattern id="lines" width="1" height="11" patternUnits="userSpaceOnUse">
+      <rect width="1" height="5" fill="#1a1b26"/>
     </pattern>
-
-    <!-- Neon glow for the caret and data packets -->
-    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <!-- Soft grain -->
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.75  0 0 0 0 0.79  0 0 0 0 0.96  0 0 0 0.03 0"/>
-    </filter>
+    <path id="peak" d="M490 430L581 383 616 394 693 333 754 382 781 372 859 421 899 405 957 420 1041 345 1063 356 1124 287 1200 332"/>
+    <path id="bank" d="M430 514Q549 392 659 425T880 486Q952 486 1028 435T1200 390"/>
+    <g id="terrain" fill="none" stroke="url(#ridge)" stroke-width="2">
+      <use xlink:href="#peak"/>
+      <use xlink:href="#peak" y="7"/>
+      <use xlink:href="#peak" y="14"/>
+      <use xlink:href="#peak" y="21"/>
+    </g>
+    <g id="shore" fill="none" stroke="url(#ridge)" stroke-width="2">
+      <use xlink:href="#bank"/>
+      <use xlink:href="#bank" y="6"/>
+      <use xlink:href="#bank" y="12"/>
+      <use xlink:href="#bank" y="18"/>
+    </g>
+    <linearGradient id="fade">
+      <stop stop-color="#1a1b26"/>
+      <stop offset="1" stop-color="#1a1b26" stop-opacity="0"/>
+    </linearGradient>
+    <path id="spark" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/>
   </defs>
-
-  <!-- TokyoNight base -->
   <rect width="1200" height="630" fill="#1a1b26"/>
-  <rect width="1200" height="630" fill="url(#bloom)"/>
-
-  <!-- Circuit traces with data packets (the ambient field) -->
-  <g fill="none" stroke-width="1">
-    <polyline points="1200,84 1004,84 952,136 952,238" stroke="#7dcfff" opacity="0.30"/>
-    <polyline points="1200,170 1096,170 1048,218" stroke="#bb9af7" opacity="0.26"/>
-    <polyline points="0,452 128,452 176,500 176,560" stroke="#7aa2f7" opacity="0.24"/>
-    <polyline points="1064,630 1064,540 1112,492" stroke="#9ece6a" opacity="0.20"/>
+  <ellipse cx="905" cy="261" rx="440" ry="350" fill="url(#glow)"/>
+  <g stroke="#c0caf5" opacity=".42" fill="none">
+    <circle cx="905" cy="258" r="162"/>
+    <circle cx="905" cy="258" r="203" stroke-dasharray="2 8"/>
+    <ellipse cx="905" cy="258" rx="325" ry="91" transform="rotate(-25 905 258)"/>
   </g>
-  <g filter="url(#glow)">
-    <rect x="948" y="234" width="7" height="7" fill="#7dcfff" opacity="0.85"/>
-    <rect x="1044" y="214" width="6" height="6" fill="#bb9af7" opacity="0.8"/>
-    <rect x="173" y="556" width="6" height="6" fill="#7aa2f7" opacity="0.75"/>
-    <rect x="1109" y="488" width="6" height="6" fill="#9ece6a" opacity="0.7"/>
+  <g stroke-linecap="round">
+    <path stroke="#c0caf5" stroke-width="4" d="M597 121h0M760 66h0M1093 106h0M627 243h0M744 177h0M661 323h0M1160 214h0M1053 50h0M984 99h0M856 49h0M568 352h0M1078 286h0"/>
+    <path stroke="#7dcfff" stroke-width="3" d="M682 124h0M751 252h0M651 76h0M1153 98h0M827 104h0M623 348h0M706 226h0M1183 159h0M600 286h0M1080 188h0M1182 33h0M1026 134h0M933 71h0M632 161h0M799 137h0M1138 261h0M754 329h0M691 31h0"/>
+    <path stroke="#e0af68" stroke-width="5" d="M811 64h0M1082 325h0M697 304h0M1138 128h0M612 201h0M993 43h0"/>
   </g>
-
-  <!-- Archive prompt line -->
-  <text x="100" y="148" font-family="JetBrains Mono, Menlo, monospace" font-size="22" letter-spacing="0">
-    <tspan fill="#9ece6a">archive@hologram</tspan><tspan fill="#737aa2">:~$</tspan><tspan fill="#a9b1d6"> replay ./archive --era 2006..2026</tspan>
-  </text>
-
-  <!-- Wordmark + terminal caret -->
-  <text x="100" y="312" font-family="JetBrains Mono, Menlo, monospace" font-size="92" font-weight="500"
-        fill="url(#wordmark)" letter-spacing="0">hologram thoughts</text>
-  <rect x="1058" y="242" width="34" height="76" fill="#9ece6a" filter="url(#glow)"/>
-
-  <!-- Tagline -->
-  <text x="100" y="390" font-family="JetBrains Mono, Menlo, monospace" font-size="30" font-style="italic"
-        fill="#a9b1d6">an archive of attention</text>
-
-  <!-- Sub-tagline as a code comment -->
-  <text x="100" y="438" font-family="JetBrains Mono, Menlo, monospace" font-size="17"
-        fill="#737aa2">// twenty years of writing on consciousness, dharma, code, and the strange edges of culture</text>
-
-  <!-- Author — the frontmatter byline -->
-  <text x="100" y="528" font-family="JetBrains Mono, Menlo, monospace" font-size="24">
-    <tspan fill="#bb9af7">author</tspan><tspan fill="#737aa2">: </tspan><tspan fill="#9ece6a" font-weight="500">Matthew Williamson</tspan>
-  </text>
-
-  <!-- Bottom status row -->
-  <text x="100" y="586" font-family="JetBrains Mono, Menlo, monospace" font-size="16"
-        fill="#7dcfff" opacity="0.85">hologramthoughts.com</text>
-  <text x="1100" y="586" font-family="JetBrains Mono, Menlo, monospace" font-size="16"
-        fill="#737aa2" text-anchor="end">// twenty years, still here</text>
-
-  <!-- Scanfield + grain overlays -->
-  <rect width="1200" height="630" fill="url(#scan)"/>
-  <rect width="1200" height="630" filter="url(#grain)" opacity="0.5"/>
+  <use xlink:href="#spark" x="688" y="164" fill="#e0af68"/>
+  <use xlink:href="#spark" x="1116" y="219" fill="#7dcfff"/>
+  <g clip-path="url(#disc)">
+    <circle cx="905" cy="258" r="139" fill="url(#moon)"/>
+    <rect x="760" y="202" width="290" height="60" fill="url(#lines)" opacity=".4"/>
+    <rect x="760" y="262" width="290" height="140" fill="url(#lines)"/>
+  </g>
+  <g clip-path="url(#lake)">
+    <path d="M490 430L581 383 616 394 693 333 754 382 781 372 859 421 899 405 957 420 1041 345 1063 356 1124 287 1200 332V500H490Z" fill="#1a1b26"/>
+    <use xlink:href="#terrain"/>
+    <use xlink:href="#terrain" y="28" opacity=".72"/>
+    <use xlink:href="#terrain" y="56" opacity=".45"/>
+    <use xlink:href="#terrain" y="84" opacity=".24"/>
+    <path d="M430 514Q549 392 659 425T880 486Q952 486 1028 435T1200 390V520H430Z" fill="#1a1b26"/>
+    <use xlink:href="#shore"/>
+    <use xlink:href="#shore" y="24" opacity=".72"/>
+    <use xlink:href="#shore" y="48" opacity=".4"/>
+    <use xlink:href="#shore" y="72" opacity=".2"/>
+  </g>
+  <path stroke="url(#ridge)" opacity=".65" stroke-width="2" d="M458 495H1200M578 506H771M1024 509H1184M671 523H814M987 532H1120M736 554H806M1043 563H1092"/>
+  <path stroke="url(#moon)" stroke-width="3" d="M867 501h71M881 507h65M854 513h46m12 0h20M871 520h60M913 526h51M837 531h49M897 537h28M863 542h47m21 0h20M875 549h31M907 556h60M818 561h29m17 0h22M879 568h48M939 573h30M841 581h49M906 590h21"/>
+  <rect x="452" width="233" height="630" fill="url(#fade)"/>
+  <rect x="420" width="32" height="630" fill="#1a1b26"/>
+  <g font-family="Spectral" font-size="111" letter-spacing="-5">
+    <text x="64" y="236" fill="#c0caf5">Hologram</text>
+    <text x="64" y="347" fill="#bb9af7" font-style="italic">Thoughts</text>
+  </g>
+  <text x="72" y="424" font-family="Spectral" font-size="39" fill="#c0caf5">An archive of attention.</text>
+  <text x="73" y="506" font-family="JetBrains Mono" font-size="25" fill="#7dcfff">Matthew Williamson</text>
 </svg>

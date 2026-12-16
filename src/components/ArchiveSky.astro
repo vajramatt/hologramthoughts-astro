@@ -1,0 +1,149 @@
+---
+import { urlOf, type Post } from '../utils/posts';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+// Keep the sky identical across builds. Keep stars clear of the disc and mountains.
+let seed = 2006;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const positions: { x: number; y: number }[] = [];
+const stars = posts.map((post) => {
+  let x: number, y: number;
+  let attempts = 0;
+  do {
+    x = Math.round(42 + random() * 556);
+    y = Math.round(20 + random() * (208 - Math.abs(x - 320) * 0.34));
+  } while (Math.hypot(x - 355, y - 159) < 83 ||
+    (++attempts < 40 && positions.some(p => Math.hypot(x - p.x, y - p.y) < 8)));
+  positions.push({ x, y });
+  return { x, y, r: (0.6 + random() ** 3 * 1.65).toFixed(1), post };
+});
+const initial = Math.floor(stars.length * 0.24);
+const pick = posts[initial];
+const ridges = [
+  'M0 204L43 181 85 218 103 213 126 220 183 190 204 205 219 202 276 240 310 229 353 248 412 207 429 211 470 175 519 207 587 164 640 192',
+  'M0 161L67 202 99 185 139 211 164 213 212 246 227 245 270 265 328 250 382 266 477 211 510 203 540 178 566 191 607 150 640 170',
+  'M0 210Q75 200 157 253T322 282Q375 286 477 250T640 196',
+  'M0 238Q74 244 155 276T340 300Q440 300 519 264T640 233',
+];
+const ripples = Array.from({ length: 160 }, () => {
+  const depth = random();
+  const x = 355 + (random() - 0.5) * (40 + depth * 235);
+  return `M${Math.round(x)} ${Math.round(305 + depth * 83)}h${Math.round(2 + random() * 24)}`;
+}).join('');
+---
+<figure>
+  <svg viewBox="0 0 640 395" aria-hidden="true" data-sky>
+    <defs>
+      <radialGradient id="haze">
+        <stop stop-color="var(--color-magenta)" stop-opacity=".46" />
+        <stop offset="1" stop-color="var(--color-blue)" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="moon" x2="0" y2="1">
+        <stop stop-color="var(--color-ink)" />
+        <stop offset=".55" stop-color="var(--color-magenta)" />
+        <stop offset="1" stop-color="var(--color-amber-bright)" />
+      </linearGradient>
+      <linearGradient id="ridge">
+        <stop stop-color="var(--color-cyan)" />
+        <stop offset=".55" stop-color="var(--color-magenta)" />
+        <stop offset="1" stop-color="var(--color-blue)" />
+      </linearGradient>
+      <clipPath id="horizon"><rect width="640" height="303" /></clipPath>
+      <clipPath id="disc"><circle cx="355" cy="159" r="72" /></clipPath>
+    </defs>
+    <ellipse cx="355" cy="181" rx="310" ry="210" fill="url(#haze)" />
+    <g stroke="var(--color-ink)" fill="none" opacity=".35" stroke-width=".8">
+      <circle cx="355" cy="159" r="89" />
+      <circle cx="355" cy="159" r="125" stroke-dasharray="1 5" />
+      <ellipse cx="355" cy="159" rx="221" ry="56" transform="rotate(-21 355 159)" />
+    </g>
+    <g clip-path="url(#disc)">
+      <rect x="283" y="87" width="144" height="144" fill="url(#moon)" />
+      {Array.from({length: 19}, (_, i) => <path d={`M282 ${138+i*5}h146`} stroke="var(--color-bg)" stroke-width={0.25+i*0.19} />)}
+    </g>
+    <g clip-path="url(#horizon)">
+      {ridges.map((d, i) => (
+        <g>
+          <path d={d+'V320H0Z'} fill="var(--color-bg)" />
+          <path id={`range-${i}`} d={d} stroke="url(#ridge)" fill="none" stroke-width="1.5" />
+          {Array.from({length: 18}, (_, n) => (
+            <use href={`#range-${i}`} y={(n+1)*3.8} opacity={0.64-n*0.033} />
+          ))}
+        </g>
+      ))}
+    </g>
+    <path d={ripples} stroke="url(#moon)" opacity=".68" />
+    <path d="M0 304H640M40 311H275M419 314H640M95 324H242M468 329H607M216 345H302M460 353H540" stroke="url(#ridge)" opacity=".46" />
+    {stars.map(({ x, y, r, post }) => (
+      <circle cx={x} cy={y} r={r} data-star data-url={urlOf(post)} data-title={post.data.title} data-year={post.data.pubDate.getUTCFullYear()} />
+    ))}
+    <g data-marker transform={`translate(${stars[initial].x} ${stars[initial].y})`} stroke="var(--color-amber)" fill="none">
+      <circle r="11" /><path d="M-17 0H17M0 -17V17" />
+    </g>
+  </svg>
+  <figcaption>
+    <p class="visually-hidden">Each star represents one of {posts.length} posts. Browse by date or shuffle.</p>
+    <div aria-live="polite" aria-atomic="true">
+      <span>Pick a star · <time>{pick.data.pubDate.getUTCFullYear()}</time></span>
+      <a href={urlOf(pick)}>{pick.data.title} ↗</a>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" aria-label="Newer post">←</button>
+      <button type="button" aria-label="Shuffle posts">Shuffle</button>
+      <button type="button" aria-label="Older post">→</button>
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  const sky = document.querySelector<SVGSVGElement>('[data-sky]')!;
+  const caption = sky.nextElementSibling!;
+  const controls = caption.querySelector<HTMLElement>('.controls')!;
+  const [newer, shuffle, older] = controls.querySelectorAll('button');
+  const stars = [...sky.querySelectorAll<SVGCircleElement>('[data-star]')];
+  const marker = sky.querySelector('[data-marker]')!;
+  const link = caption.querySelector('a')!;
+
+  function select(star: SVGCircleElement) {
+    marker.setAttribute('transform', `translate(${star.cx.baseVal.value} ${star.cy.baseVal.value})`);
+    link.href = star.dataset.url!;
+    link.textContent = star.dataset.title + ' ↗';
+    caption.querySelector('time')!.textContent = star.dataset.year!;
+  }
+
+  if (stars.length > 1) {
+    controls.hidden = false;
+    function step(delta: number) {
+      const index = stars.findIndex(s => s.dataset.url === link.getAttribute('href'));
+      select(stars[(index + delta + stars.length) % stars.length]);
+    }
+    newer.onclick = () => step(-1);
+    older.onclick = () => step(1);
+    shuffle.onclick = () => {
+      const choices = stars.filter(s => s.dataset.url !== link.getAttribute('href'));
+      select(choices[Math.floor(Math.random() * choices.length)]);
+    };
+    sky.addEventListener('click', (event) => {
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(sky.getScreenCTM()!.inverse());
+      const distance = (s: SVGCircleElement) => Math.hypot(point.x - s.cx.baseVal.value, point.y - s.cy.baseVal.value);
+      select(stars.reduce((a, b) => distance(a) < distance(b) ? a : b));
+    });
+  }
+</script>
+
+<style>
+  figure { margin: 0; min-width: 0; }
+  svg { width: 100%; cursor: crosshair; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+  [data-star] { fill: var(--color-ink); }
+  [data-star]:nth-child(3n) { fill: var(--color-cyan); }
+  [data-star]:nth-child(7n) { fill: var(--color-amber); }
+  figcaption { display: flex; align-items: center; gap: var(--space-s); justify-content: space-between; margin: 0 6%; min-height: 4.5rem; }
+  span { display: block; color: var(--color-amber); font: var(--step--2) var(--font-mono); }
+  a { display: block; color: var(--color-ink); font: var(--step-0)/1.2 var(--font-display); margin-top: .35rem; text-decoration: none; overflow-wrap: anywhere; }
+  a:hover, button:hover { color: var(--color-cyan); }
+  .controls:not([hidden]) { display: flex; align-items: center; }
+  button { min-width: 44px; flex: none; color: var(--color-ink-soft); font: var(--step--2) var(--font-mono); cursor: pointer; min-height: 44px; }
+  button:first-child, button:last-child { font-size: var(--step-0); color: var(--color-cyan); }
+  @media(max-width: 700px) { figcaption { margin: 0; } }
+</style>

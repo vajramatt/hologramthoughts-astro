@@ -286,6 +286,10 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     .mobile-actions { display: flex; }
     .reading-title { left: 1.25rem; max-width: calc(100% - 9.5rem); font-size: 0.92rem; }
   }
+  @media (max-width: 365px) {
+    .header-inner { gap: .25rem; padding-inline: .75rem; }
+    .brand { font-size: .9rem; }
+  }
 </style>
 
 <script>

@@ -45,7 +45,7 @@ const {
   description = 'Hologram Thoughts — twenty years of writing on consciousness, dharma, fatherhood, code, and the strange edges of culture, by Matthew Williamson.',
   wide = false,
   ogType = 'website',
-  ogImage = `${SITE}/og-image.png`,
+  ogImage = `${SITE}/og-image.png?v=sky1`,
   ogImageAlt = 'Hologram Thoughts — an archive of attention by Matthew Williamson',
   publishedTime,
   section,
@@ -72,9 +72,9 @@ const mdPath = Astro.url.pathname.startsWith('/blog/') ? `${Astro.url.pathname}i
     <meta name="theme-color" content="#1a1b26" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sky1" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sky1" />
+    <link rel="manifest" href="/site.webmanifest?v=sky1" />
     <link rel="canonical" href={canonical} />
     <link rel="author" href="/how/" />
     <link rel="alternate" type="application/rss+xml" title="Hologram Thoughts" href="/rss.xml" />

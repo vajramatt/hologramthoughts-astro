@@ -29,6 +29,7 @@ const searchText = [post.data.title, ...themeNames].join(' ').toLowerCase().norm
 <li
   class:list={['post-row', compact && 'compact']}
   data-row
+  data-minutes={minutes}
   data-type={type}
   data-cats={cats.join(' ')}
   data-text={searchText}
@@ -112,7 +113,9 @@ const searchText = [post.data.title, ...themeNames].join(' ').toLowerCase().norm
     .pr-meta { grid-column: 2; }
     .pr-themes { display: none; }
     .compact a { grid-template-columns: 3.4rem minmax(0, 1fr) auto; }
-    .compact .pr-meta { grid-column: auto; }
-    .compact .pr-min { display: none; }
+    .compact .pr-meta { grid-column: auto; flex-direction: column; align-items: end; gap: 0.15rem; }
+    .compact .pr-min { color: var(--color-ink-soft); }
+    .compact .pr-title { overflow-wrap: anywhere; }
+    .compact a { padding: .65rem 0; }
   }
 </style>

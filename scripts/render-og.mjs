@@ -6,7 +6,7 @@ import { Resvg } from '@resvg/resvg-js';
 const svg = await readFile('public/og-image.svg', 'utf8');
 const resvg = new Resvg(svg, {
   fitTo: { mode: 'width', value: 1200 },
-  font: { loadSystemFonts: true, defaultFontFamily: 'Georgia' }
+  font: { loadSystemFonts: false, fontDirs: ['scripts/og-fonts'], defaultFontFamily: 'Spectral' }
 });
 const png = resvg.render().asPng();
 await writeFile('public/og-image.png', png);

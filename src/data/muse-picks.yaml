@@ -28,10 +28,17 @@ latest: []
 threads: []
 
 # Start here — up to 4 post slugs shown as a "start here" row under the hero,
-# for first-time readers. If empty, falls back to the stories list above
-# (a series contributes its part one).
+# for first-time readers. If empty, show the paired excerpts below.
 start_here: []
 
 # Featured note (optional) — hand-written Muse note shown atop the homepage
 # in italic. If empty, the section is hidden.
 featured_note: ""
+
+
+# Two passages in conversation, oldest first. Quotes come from the post bodies.
+pair:
+  - slug: buddhist-robots
+    quote: "Could I turn to a robot for spiritual guidance?"
+  - slug: quiet-things
+    quote: "I built a breathing orb to sit between my commits."

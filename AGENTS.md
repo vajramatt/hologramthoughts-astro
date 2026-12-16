@@ -67,7 +67,7 @@ Destructive stages wipe the curated taxonomy and ~850 hand-reviewed rationales. 
 ## Key files
 
 - `src/layouts/Layout.astro` — root shell: head/meta/OG/JSON-LD, mounts `CircuitSubstrate`, `SiteHeader`, `SiteFooter`, `ThemeDrawer`, `CommandPalette`. Props `reading`, `noindex`, `signal`. (`BlogPostLayout.astro` is legacy/unused.)
-- `src/pages/` — `index.astro` (typewriter/tmux hero, start-here row, year strip, `MuseHighlight`, `ThreadLines`), `blog/[slug].astro` (the real post template), `archive/[...page].astro` (single page + `?type=&cat=&q=` filters), `themes/`, `categories/`, `search.astro` + `search-index.json.ts` (palette) + `search-full.json.ts` (full text), `og/[slug].png.ts`, `og/themes/[id].png.ts`, `llms.txt.ts`, `llms-full.txt.ts`, `agent-index.md.ts`, `rss.xml.js`, `random.astro`, `404.astro`.
+- `src/pages/` — `index.astro` (interactive ArchiveSky, Latest writing, Then & now or start-here row, year strip, `MuseHighlight`, `ThreadLines`), `blog/[slug].astro` (the real post template), `archive/[...page].astro` (single page + `?type=&cat=&year=&length=&q=` filters), `themes/`, `categories/`, `search.astro` + `search-index.json.ts` (palette) + `search-full.json.ts` (full text), `og/[slug].png.ts`, `og/themes/[id].png.ts`, `llms.txt.ts`, `llms-full.txt.ts`, `agent-index.md.ts`, `rss.xml.js`, `random.astro`, `404.astro`.
 - `src/components/` — `CommandPalette.svelte` (⌘K / Ctrl-K / `/`, ranks via `src/utils/palette-rank.ts`), `ThemeDrawer.svelte` (opens on `.theme-chip` clicks, reads `/themes/reverse-index.json` + `/themes/post-meta.json`), `RelatedPosts`, `MuseHighlight`, `ThreadLines`, `PageHeader` (the one compact index-page opener), `PostRow`, `PostCard`, `TableOfContents` (3+ headings; rail ≥1180px, inline below).
 - `src/utils/posts.ts` — `publishedPosts()`, `urlOf()`, `routeSlug()`, `sidecarFor()`, `themeIdsFor()`, `slugIndex()`: use these, don't redo the slug dance. Categories: `src/utils/categories.ts` (single table of five). OG cards: `src/utils/og.ts` (resvg + fonts in `scripts/og-fonts/`, cached in `.cache/og/`; bump `TEMPLATE_VERSION` on renderer changes).
 - `src/integrations/markdown-for-agents.ts` — writes `dist/blog/<slug>/index.md`. `functions/_middleware.ts` serves it for `Accept: text/markdown` or `?format=md`.
@@ -95,3 +95,13 @@ Destructive stages wipe the curated taxonomy and ~850 hand-reviewed rationales. 
 ## SEO / AEO (keep working)
 
 Per-post title, canonical, `metaDescription()` (sentence-cut), `article:*` meta, per-post OG card. JSON-LD (`WebSite` + `Person`; `BlogPosting` + `BreadcrumbList` on posts; `Blog`; `CollectionPage`). Sitemap with `lastmod` (excludes `/og/`, `/404/`, `/random/`). `/llms.txt`, `/llms-full.txt`, `/agent-index.md`, per-post `index.md`, RSS with `dc:creator`. `robots.txt` welcomes AI crawlers; never disallow `/og/` (Twitterbot needs it). Check Markdown serving with `curl -H "Accept: text/markdown" https://hologramthoughts.com/blog/<slug>/`.
+
+
+## Handoff · December 2026
+
+Keep the author and writing prominent. The homepage pairs Spectral typography with TokyoNight colors. The terminal survives in navigation and search. Each ArchiveSky star opens a preview of one published post. Keep pointer, keyboard, and shuffle controls working when changing the illustration.
+
+- The current editorial pairing connects “Buddhist Robots” (2006) with “Quiet Things” (2026). Change `pair` in `src/data/muse-picks.yaml` to rotate it. Use two exact body excerpts. The section hides if either excerpt stops matching. Nonempty `start_here` picks take precedence.
+- Archive filters combine year, reading time (`short`, `medium`, `long`), type, category, and text. Check shared URLs and clearing filters on mobile.
+- Brand sources live in `public/favicon.svg` and `public/og-image.svg`. Run both render scripts, commit PNGs, and bump `?v=sky1` in Layout and the manifest when changing artwork. Individual post and theme cards use a separate renderer.
+- Before another release, check that every star resolves to a built page, preview narrow and desktop layouts, and obtain fresh deployment approval.

@@ -45,7 +45,7 @@ const { kicker, title, lede, stats = [], back, accent = 'var(--color-magenta)', 
     z-index: -1;
     left: -12rem;
     top: -10rem;
-    width: 40rem;
+    width: min(40rem, 100% + 12rem);
     height: 26rem;
     background: radial-gradient(circle, color-mix(in oklch, var(--color-blue) 13%, transparent), transparent 65%);
     filter: blur(18px);

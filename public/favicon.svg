@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Hologram Thoughts</title>
   <defs>
-    <!-- Wordmark family: TokyoNight blue → cyan → magenta -->
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7aa2f7"/>
-      <stop offset="50%" stop-color="#7dcfff"/>
-      <stop offset="100%" stop-color="#bb9af7"/>
+    <linearGradient id="disc" x2="0" y2="1">
+      <stop stop-color="#c0caf5"/>
+      <stop offset=".55" stop-color="#bb9af7"/>
+      <stop offset="1" stop-color="#ff9e64"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#1a1b26"/>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#c0caf5" stroke-opacity="0.14" stroke-width="2"/>
-  <!-- prompt chevron -->
-  <path d="M15 19 L29 32 L15 45" fill="none" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- terminal caret -->
-  <rect x="35" y="39" width="15" height="7" rx="1.5" fill="#9ece6a"/>
+  <circle cx="32" cy="27" r="21" fill="url(#disc)"/>
+  <path d="M9 26H55M9 33H55M9 40H55" stroke="#1a1b26" stroke-width="3"/>
+  <path d="M5 46L18 36L32 47L46 36L59 46V56H5Z" fill="#1a1b26"/>
+  <path d="M7 47L18 39L32 50L46 39L57 47" fill="none" stroke="#7dcfff" stroke-width="5" stroke-linejoin="round"/>
 </svg>
