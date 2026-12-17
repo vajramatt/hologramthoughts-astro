@@ -1,0 +1,22 @@
+{
+  "slug": "elsewhere-silvan",
+  "themeIds": [
+    "artificial-intelligence",
+    "consciousness",
+    "nature"
+  ],
+  "related": [
+    {
+      "slug": "the-emergence-part-one",
+      "rationale": "Trades Silvan’s first glimpse of sunlight for a newborn mind noticing the lab lights dim."
+    },
+    {
+      "slug": "tree-mountain-valley-and-cloud",
+      "rationale": "Shifts the view from the bird beside Silvan to Tree watching Valley for eons."
+    },
+    {
+      "slug": "wherever-it-might-be-hiding",
+      "rationale": "Reverses the experiment with a dead fruit fly’s nervous system wired into a machine."
+    }
+  ]
+}
