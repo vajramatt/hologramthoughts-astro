@@ -92,17 +92,6 @@ const jsonLd = blogPostingGraph({
   jsonLd={jsonLd}
   reading={{ title: post.data.title }}
 >
-  <!-- Applies the saved text size before the prose paints, so a resized reader never sees a jump -->
-  <script is:inline>
-    (() => {
-      try {
-        if (localStorage.getItem('ht-spacing') === 'wide') document.documentElement.style.setProperty('--story-leading', '2');
-        const v = parseFloat(localStorage.getItem('ht-story-scale') || '');
-        if (v >= 0.9 && v <= 1.6) document.documentElement.style.setProperty('--story-scale', String(v));
-      } catch {}
-    })();
-  </script>
-
   <article class:list={['post', `post-${contentType}`, hasToc && 'has-toc']}>
     <header class="post-head">
       <ReadingSky slug={routeSlug(post)} body={post.body} hue={categoryColor(categories[0] ?? "Other")} />
@@ -113,17 +102,6 @@ const jsonLd = blogPostingGraph({
         <span class="byline">Matthew Williamson</span>
         <a href={`/archive/?year=${year}`}><time datetime={pub.toISOString()}>{dateStr}</time></a>
         {readingTime && <span>{readingTime} min read</span>}
-      </div>
-
-      <div id="reading-settings" popover="auto" aria-label="Reading settings">
-        <div class="settings">
-          <div class="story-scale" role="group" aria-label="Text size">
-            <button type="button" data-scale="dec" aria-label="Smaller text">A−</button>
-            <button type="button" data-scale="reset" aria-label="Reset text size"><span data-scale-readout>100%</span></button>
-            <button type="button" data-scale="inc" aria-label="Larger text">A+</button>
-          </div>
-          <button type="button" data-spacing aria-pressed="false">Extra line spacing</button>
-        </div>
       </div>
 
       {inSeries && (
@@ -232,7 +210,7 @@ const jsonLd = blogPostingGraph({
     text-wrap: balance;
   }
 
-  .meta-line, .settings, .colophon {
+  .meta-line, .colophon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -245,33 +223,8 @@ const jsonLd = blogPostingGraph({
   .meta-line a { color: inherit; text-decoration: none; }
   .meta-line a:hover { color: var(--color-cyan); }
   .byline { color: var(--color-amber); font: italic 1.12rem var(--font-body); }
-  #reading-settings {
-    position: fixed;
-    inset: calc(var(--header-h) + .5rem) max(1rem, (100vw - 69rem) / 2) auto auto;
-    margin: 0;
-    padding: var(--space-s);
-    width: min(15rem, 100vw - 2rem);
-    background: var(--color-bg-soft);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-m);
-    box-shadow: var(--shadow-deep);
-  }
   .share { cursor: pointer; min-height: 44px; }
   .share:hover { color: var(--color-cyan); }
-  .settings { margin-top: .35rem; }
-  .story-scale { display: flex; gap: .25rem; }
-  .settings button {
-    cursor: pointer;
-    min-height: 44px;
-    min-width: 44px;
-    border: 1px solid var(--color-border-strong);
-    padding-inline: .7rem;
-    border-radius: var(--radius-s);
-  }
-  .settings button:hover, .settings button[aria-pressed=true] {
-    color: var(--color-cyan);
-    border-color: currentColor;
-  }
   .colophon { margin-top: var(--space-m); justify-content: space-between; }
   .colophon p { margin: 0; }
   .cats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0; padding: 0; list-style: none; }
@@ -339,11 +292,11 @@ const jsonLd = blogPostingGraph({
   .toc-inline-wrap { display: none; }
 
   .post-content {
-    font-family: var(--font-body);
+    font-family: var(--story-font, var(--font-body));
     font-size: calc(clamp(1.18rem, 1.1rem + 0.32vw, 1.37rem) * var(--story-scale, 1));
     line-height: var(--story-leading, 1.68);
     overflow-wrap: anywhere;
-    color: color-mix(in oklch, var(--color-ink) 75%, white);
+    color: var(--reading-ink);
     font-kerning: normal;
     font-variant-ligatures: common-ligatures;
     hanging-punctuation: first;
@@ -379,7 +332,7 @@ const jsonLd = blogPostingGraph({
     line-height: 1.6;
   }
   .post-content :global(blockquote p:last-child) { margin-bottom: 0; }
-  .post-content :global(strong) { font-weight: 600; color: color-mix(in oklch, var(--color-ink) 92%, white); }
+  .post-content :global(strong) { font-weight: 600; color: var(--color-ink); }
 
   .post-content :global(a) {
     color: var(--color-amber-bright);
@@ -404,7 +357,8 @@ const jsonLd = blogPostingGraph({
     overflow-x: auto;
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    background: var(--color-bg-soft) !important;
+    background: var(--code-bg) !important;
+    color: var(--code-ink);
     box-shadow: inset 2px 0 var(--color-cyan);
     font-size: 0.8em;
     line-height: 1.6;
@@ -454,7 +408,7 @@ const jsonLd = blogPostingGraph({
   /* Poetry: display serif, narrower measure, lines breathe. */
   .post-poetry .post-content {
     max-width: 34rem;
-    font-family: var(--font-display);
+    font-family: var(--story-font, var(--font-display));
     font-size: calc(clamp(1.1rem, 1.04rem + 0.3vw, 1.26rem) * var(--story-scale, 1));
     line-height: var(--story-leading, 1.7);
     margin-inline: auto;
@@ -511,66 +465,13 @@ const jsonLd = blogPostingGraph({
   }
 
   @media print {
-    .colophon, #reading-settings, .series-box, .rail, .toc-inline-wrap, .post-nav, .all-entries, .end-mark { display: none !important; }
+    .colophon, .series-box, .rail, .toc-inline-wrap, .post-nav, .all-entries, .end-mark { display: none !important; }
     .post-grid { display: block; }
     .post-content { font-size: 11.5pt; }
   }
 </style>
 
 <script>
-  // Keep the same passage under the reader's eye when adjusting type mid-post.
-  const prose = document.querySelector<HTMLElement>('[data-reading-body]');
-  function adjustType(property: string, value: string) {
-    const line = innerHeight * .35;
-    const anchor = prose && prose.getBoundingClientRect().top < line
-      ? Array.from(prose.children).find(child => child.getBoundingClientRect().bottom > line)
-      : undefined;
-    const before = anchor?.getBoundingClientRect();
-    document.documentElement.style.setProperty(property, value);
-    if (anchor && before && before.height) {
-      // Reduced-motion styles can defer inherited font changes by one frame.
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const after = anchor.getBoundingClientRect();
-        const fraction = Math.max(0, (line - before.top) / before.height);
-        scrollBy({ top: after.top - before.top + fraction * (after.height - before.height), behavior: 'instant' });
-      }));
-    }
-  }
-
-  // Text size — persisted per reader.
-  const KEY = 'ht-story-scale';
-  const MIN = 0.9, MAX = 1.6, STEP = 0.1;
-  let scale = 1;
-  try {
-    const saved = parseFloat(localStorage.getItem(KEY) || '');
-    if (saved >= MIN && saved <= MAX) scale = saved;
-  } catch {}
-  const readout = document.querySelector<HTMLElement>('[data-scale-readout]');
-  const paint = () => { if (readout) readout.textContent = `${Math.round(scale * 100)}%`; };
-  paint();
-  document.querySelectorAll<HTMLButtonElement>('[data-scale]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const action = btn.dataset.scale;
-      scale = action === 'inc' ? scale + STEP : action === 'dec' ? scale - STEP : 1;
-      scale = Math.min(MAX, Math.max(MIN, Math.round(scale * 10) / 10));
-      adjustType('--story-scale', String(scale));
-      paint();
-      try { localStorage.setItem(KEY, String(scale)); } catch {}
-    });
-  });
-
-  const spacing = document.querySelector<HTMLButtonElement>('[data-spacing]');
-  const root = document.documentElement.style;
-  if (spacing) {
-    spacing.ariaPressed = String(!!root.getPropertyValue('--story-leading'));
-    spacing.onclick = () => {
-      const wide = spacing.ariaPressed !== 'true';
-      spacing.ariaPressed = String(wide);
-      adjustType('--story-leading', wide ? '2' : '');
-      try { localStorage.setItem('ht-spacing', wide ? 'wide' : 'normal'); } catch {}
-    };
-  }
-
   // Share — native sheet where available, otherwise copy the link.
   const share = document.querySelector<HTMLButtonElement>('[data-share]');
   const label = share?.querySelector<HTMLElement>('[data-share-label]');

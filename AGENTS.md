@@ -1,6 +1,6 @@
 # AGENTS.md — Hologram Thoughts (Astro blog)
 
-Static blog at https://hologramthoughts.com (Cloudflare Pages project `hologramthoughts`). ~300 Markdown posts, 2006–2026 (spiritual, philosophical, creative, AI governance, dharma, fatherhood, code), migrated from WordPress. TokyoNight terminal design with a build-time curator persona, **Muse** (Machine Underground Synthesis Editor). Author is **Matthew Williamson**: never truncate to "Matt Williams".
+Static blog at https://hologramthoughts.com (Cloudflare Pages project `hologramthoughts`). ~300 Markdown posts, 2006–2026 (spiritual, philosophical, creative, AI governance, dharma, fatherhood, code), migrated from WordPress. Dawn and Dusk reading themes with a build-time curator persona, **Muse** (Machine Underground Synthesis Editor). Author is **Matthew Williamson**: never truncate to "Matt Williams".
 
 Three faces: the reader UX; the Muse editorial layer (themes, blurbs, syntheses, related-post rationale, all generated locally and committed as static JSON); and an agent-readable layer (Markdown for every post).
 
@@ -75,7 +75,7 @@ Destructive stages wipe the curated taxonomy and ~850 hand-reviewed rationales. 
 
 ## Design rules
 
-- TokyoNight, dark only; no theme toggle, no `data-theme`. The old light palette is print-only (`@media print` in `tokens.css`).
+- Dawn (default) and Dusk use Crossing Into colors. Keep `data-theme`, pre-paint selection, reading settings and footer switches in sync. Print has its own palette.
 - Depth from material, not motion: decoration is static, at most one or two things animate per view, no decorative infinite loops outside the homepage hero. Surfaces: page / `.tile` / `.panel`|`.glass` (chrome only, never nested) / `.console`. `.lift` for hover elevation.
 - Use tokens from `src/styles/tokens.css` (incl. fluid `--step-*`, `--space-*`); never hardcode hex. Syntax-highlight colors (amber numbers, `categoryColor()` hues) go via inline `style="color: var(--…)"` because unlayered `global.css` rules beat Tailwind utilities.
 - Carets blink briefly then hold; nothing blinks forever. Honor `prefers-reduced-motion` everywhere.
@@ -99,7 +99,7 @@ Per-post title, canonical, `metaDescription()` (sentence-cut), `article:*` meta,
 
 ## Handoff · December 2026
 
-Keep the author and writing prominent. The homepage pairs Spectral typography with TokyoNight colors. The terminal survives in navigation and search. Each ArchiveSky star opens a preview of one published post. Keep pointer, keyboard, and shuffle controls working when changing the illustration.
+Keep the author and writing prominent. The homepage pairs Spectral typography with Dawn and Dusk colors. The terminal survives in navigation and search. Each ArchiveSky star opens a preview of one published post. Keep pointer, keyboard, and shuffle controls working when changing the illustration.
 
 - The current editorial pairing connects “Buddhist Robots” (2006) with “Quiet Things” (2026). Change `pair` in `src/data/muse-picks.yaml` to rotate it. Use two exact body excerpts. The section hides if either excerpt stops matching. Nonempty `start_here` picks take precedence.
 - Archive filters combine year, reading time (`short`, `medium`, `long`), type, category, and text. Check shared URLs and clearing filters on mobile.

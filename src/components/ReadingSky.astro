@@ -39,23 +39,23 @@ const water = Array.from({length: 260}, () => {
   return `M${Math.round(x)} ${Math.round(157 + depth * 48)}h${1 + Math.round(random() * 16)}`;
 }).join('');
 ---
-<div class="landscape" style={`--dusk:${hue}`} aria-hidden="true">
+<div class="landscape" style={`--category-air:${hue}`} aria-hidden="true">
   <svg viewBox="0 0 1200 210" preserveAspectRatio="none">
     <defs>
       <radialGradient id="horizon" cx={moonX / 1200} cy="1" r="1">
-        <stop stop-color="var(--color-amber-bright)" />
-        <stop offset=".28" stop-color="var(--color-magenta)" stop-opacity=".76" />
-        <stop offset=".66" stop-color="var(--dusk)" stop-opacity=".32" />
+        <stop stop-color="var(--horizon-light)" />
+        <stop offset=".28" stop-color="var(--horizon-mist)" stop-opacity=".76" />
+        <stop offset=".66" stop-color="var(--air)" stop-opacity=".32" />
         <stop offset="1" stop-color="var(--color-bg)" stop-opacity="0" />
       </radialGradient>
       <linearGradient id="disc" x2="0" y2="1">
-        <stop stop-color="var(--color-ink)" />
-        <stop offset=".38" stop-color="var(--color-amber)" />
-        <stop offset="1" stop-color="var(--color-amber-bright)" />
+        <stop stop-color="var(--sun-top)" />
+        <stop offset=".38" stop-color="var(--sun-middle)" />
+        <stop offset="1" stop-color="var(--sun)" />
       </linearGradient>
       <linearGradient id="ink" x2="0" y2="1">
-        <stop stop-color="var(--color-bg)" />
-        <stop offset="1" stop-color="var(--color-bg)" stop-opacity=".6" />
+        <stop stop-color="var(--mountain)" />
+        <stop offset="1" stop-color="var(--mountain)" stop-opacity=".6" />
       </linearGradient>
       <linearGradient id="glint" x2="0" y2="1">
         <stop stop-color="var(--color-amber)" />
@@ -68,7 +68,7 @@ const water = Array.from({length: 260}, () => {
       </mask>
       {ridges.map((d, i) => <path id={`ridge-${i}`} d={d} />)}
       <g id="slopes">
-        {ridges.map((_, i) => <use href={`#ridge-${i}`} fill={i === 4 ? 'var(--color-bg)' : 'url(#ink)'} opacity={.4 + i*.15}/>)}
+        {ridges.map((_, i) => <use href={`#ridge-${i}`} fill={i === 4 ? 'var(--mountain)' : 'url(#ink)'} opacity={.4 + i*.15}/>)}
       </g>
     </defs>
     <rect width="1200" height="156" fill="url(#horizon)" />
@@ -85,6 +85,9 @@ const water = Array.from({length: 260}, () => {
   </svg>
 </div>
 <style>
+  :global([data-theme=dusk]) .landscape { --air: var(--category-air); }
+  :global([data-theme=dawn]) .landscape { --air: color-mix(in oklch, var(--horizon-air) 82%, var(--category-air)); }
+  :global([data-theme=dawn]) .landscape > svg > g[mask] path { opacity: .25; }
   .landscape {
     width: 100vw;
     margin: calc(-1 * var(--space-m)) calc(50% - 50vw) var(--space-s);
@@ -94,6 +97,9 @@ const water = Array.from({length: 260}, () => {
     mask-image: linear-gradient(black 74%, transparent);
   }
   svg { width: clamp(46rem, 100%, 94rem); flex: none; max-width: none; mask-image: linear-gradient(90deg, transparent, black 16% 84%, transparent); }
+  @media (max-width: 94rem) {
+    :global([data-theme=dawn]) svg { mask-image: none; }
+  }
   /* Crop one third of the excess width from the left on narrow screens. */
   @media (max-width: 46rem) {
     svg { transform: translateX(calc((46rem - 100vw) / 6)); }

@@ -1,29 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* TokyoNight (Night) — DEFAULT dark theme (replaced the forest-floor palette).
-     Token *names* are kept so every component keeps working; only the hues change.
-     The accent trio now reads spore=yellow/amber, bioluminescent=cyan (interactive),
-     mycelium=magenta — TokyoNight's own family. Light theme (below) is unchanged. */
-  --color-bg: #1a1b26;                       /* TokyoNight bg */
-  --color-bg-soft: #1f2335;                  /* raised (pre / code bg) */
-  --color-surface: #24283b;                  /* card */
-  --color-surface-soft: #2a2e42;
-
-  --color-ink: #c0caf5;                       /* lavender foreground */
-  --color-ink-soft: #a9b1d6;                  /* fg_dark — muted */
-  --color-ink-faint: #737aa2;
-
-  --color-amber: #e0af68;                     /* TokyoNight yellow — warm accent */
-  --color-amber-bright: #ff9e64;              /* TokyoNight orange */
-  --color-magenta: #bb9af7;                  /* TokyoNight magenta */
-  --color-magenta-hot: #ff007c;              /* TokyoNight magenta2 — hot pink, headline punch */
-  --color-blue: #7aa2f7;                       /* TokyoNight blue — function / links */
-  --color-green: #9ece6a;                      /* TokyoNight green — string / tags */
-  --color-cyan: #7dcfff;            /* TokyoNight cyan — primary interactive */
-
-  --color-border: rgba(192, 202, 245, 0.10);      /* panel (ink-tinted) */
-  --color-border-strong: rgba(192, 202, 245, 0.20);
+  /* Crossing Into's Luminous Commons palette, adapted to the blog's tokens. */
+  --color-bg: #F3EFE4;
+  --color-bg-soft: #ECE7DA;
+  --color-surface: #FFFDF8;
+  --color-surface-soft: #ECE7DA;
+  --color-ink: #13223A;
+  --color-ink-soft: #3D4859;
+  --color-ink-faint: #5C6576;
+  --color-amber: #99520F;
+  --color-amber-bright: #99520F;
+  --color-magenta: #5E54A8;
+  --color-magenta-hot: #A8322A;
+  --color-green: #23705F;
+  --color-border: rgba(19, 34, 58, 0.09);
+  --color-border-strong: rgba(19, 34, 58, 0.16);
+  --glass-bg: rgba(255, 252, 244, 0.62);
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 8px 24px -14px rgba(19, 34, 58, 0.28);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 2px 4px rgba(19, 34, 58, 0.04), 0 24px 48px -28px rgba(19, 34, 58, 0.3);
+  --shadow-3: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 10px rgba(19, 34, 58, 0.05), 0 40px 70px -30px rgba(19, 34, 58, 0.38);
+  --shadow-deep: 0 6px 16px rgba(19, 34, 58, 0.1), 0 50px 90px -30px rgba(19, 34, 58, 0.5);
+  --sky-warm: rgba(247, 205, 150, 0.55);
+  --sky-cool: rgba(190, 214, 226, 0.55);
+  --sun: #D9822B;
+  --color-blue: #395482;
+  --color-cyan: #176377;
+  --color-console: var(--color-bg-soft);
+  --reading-ink: #29374B;
+  --code-bg: #111C29;
+  --code-ink: #ECE8DC;
+  --sun-top: #FFF8D6;
+  --sun-middle: #FFD18C;
+  --mountain: #474361;
+  --horizon-light: #F4B482;
+  --horizon-mist: #D8BACC;
+  --horizon-air: #ABC9DF;
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, .65);
 
   /* Typography — bookish, archaic, warm */
   --font-display: "Spectral", "Fraunces", Georgia, serif;
@@ -42,10 +55,7 @@
   /* Surfaces */
   --panel-bg: color-mix(in oklch, var(--color-surface) 82%, transparent);
   --panel-blur: 18px;
-  --shadow-deep: 0 1px 2px oklch(0 0 0 / 0.4), 0 12px 32px oklch(0 0 0 / 0.35);
-  --shadow-bloom: 0 0 0 1px var(--color-border-strong),
-                  0 0 24px color-mix(in oklch, var(--color-amber) 22%, transparent),
-                  0 12px 36px oklch(0 0 0 / 0.4);
+  --shadow-bloom: var(--shadow-2);
 
   /* Holographic prism — used sparingly */
   --prism: linear-gradient(
@@ -85,22 +95,51 @@
      page (bg + circuit substrate) → tile (solid card) → glass (chrome: header,
      drawer, palette) → console (night inset: the live index, terminal blocks).
      Each shadow carries a 1px inset top highlight so surfaces catch light. */
-  --color-console: #16161e;                 /* TokyoNight bg_dark */
   --tile-bg: color-mix(in oklch, var(--color-surface) 88%, var(--color-bg));
-  --glass-bg: color-mix(in oklch, var(--color-bg) 72%, transparent);
   --glass-blur: blur(18px) saturate(150%);
-  --edge-light: inset 0 1px 0 rgba(192, 202, 245, 0.06);
-  --shadow-1: var(--edge-light), 0 8px 22px -14px oklch(0 0 0 / 0.7);
-  --shadow-2: var(--edge-light), 0 2px 4px oklch(0 0 0 / 0.18), 0 26px 50px -28px oklch(0 0 0 / 0.8);
-  --shadow-3: var(--edge-light), 0 4px 10px oklch(0 0 0 / 0.2), 0 44px 80px -30px oklch(0 0 0 / 0.85);
+  color-scheme: light;
   --radius-s: 8px;
   --radius-m: 12px;
   --radius-l: 16px;
 }
 
-/* The old "canopy morning" light palette is now the PRINT-ONLY paper theme.
-   TokyoNight is the sole on-screen theme; when a reader prints a post we fall
-   back to dark-ink-on-paper so it reads and saves toner. No on-screen toggle. */
+@media screen {
+  :root[data-theme="dusk"] {
+    color-scheme: dark;
+    --color-bg: #0D1520;
+    --color-bg-soft: #111B28;
+    --color-surface: #152030;
+    --color-ink: #F1EFE6;
+    --color-ink-soft: #BAC3CD;
+    --color-ink-faint: #909BA8;
+    --color-amber: #F2B06A;
+    --color-amber-bright: #F2B06A;
+    --color-magenta: #A79CF0;
+    --color-magenta-hot: #F08A7E;
+    --color-green: #63C7AF;
+    --color-border: rgba(241, 239, 230, 0.08);
+    --color-border-strong: rgba(241, 239, 230, 0.16);
+    --glass-bg: rgba(22, 33, 48, 0.58);
+    --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+    --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+    --shadow-3: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 50px 80px -30px rgba(0, 0, 0, 0.8);
+    --shadow-deep: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 60px 100px -30px rgba(0, 0, 0, 0.85);
+    --sky-warm: rgba(217, 130, 43, 0.2);
+    --sky-cool: rgba(60, 100, 140, 0.3);
+    --sun: #F2A649;
+    --color-surface-soft: #1C2B3E;
+    --color-blue: #8EB9EC;
+    --color-cyan: #89D4E9;
+    --reading-ink: #E0E1DE;
+    --sun-top: var(--color-ink);
+    --sun-middle: var(--color-amber);
+    --mountain: var(--color-bg);
+    --horizon-light: var(--color-amber);
+    --horizon-mist: var(--color-magenta);
+    --edge-light: inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+}
+
 @media print {
   :root {
     --color-bg: oklch(0.97 0.018 90);          /* warm parchment */

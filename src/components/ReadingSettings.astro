@@ -1,0 +1,150 @@
+---
+import ThemeSwitch from './ThemeSwitch.astro';
+---
+<button class="reader-toggle" type="button" popovertarget="reading-settings" aria-label="Theme and reading settings" title="Theme and reading settings">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+    <path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+  </svg>Aa
+</button>
+<div id="reading-settings" popover="auto" role="group" aria-label="Reading settings">
+  <div class="panel-head">
+    <ThemeSwitch />
+    <button type="button" popovertarget="reading-settings" popovertargetaction="hide" aria-label="Close reading settings">×</button>
+  </div>
+  <p class="sample">An archive of attention.</p>
+  <div class="fonts" role="group" aria-label="Article font">
+    <button type="button" data-font="body">Newsreader</button>
+    <button type="button" data-font="display">Spectral</button>
+    <button type="button" data-font="ui">Inter Tight</button>
+  </div>
+  <div class="size" role="group" aria-label="Text size">
+    <button type="button" data-scale="dec" aria-label="Smaller text">A−</button>
+    <button type="button" data-scale="reset" title="Reset text size"><span data-scale-readout aria-live="polite">100%</span></button>
+    <button type="button" data-scale="inc" aria-label="Larger text">A+</button>
+  </div>
+  <button type="button" data-spacing aria-pressed="false">Extra line spacing</button>
+</div>
+
+<style>
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: var(--radius-s);
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  button:hover, button[aria-pressed=true], .reader-toggle:has(+ :popover-open) {
+    color: var(--color-cyan);
+    background: color-mix(in oklch, currentColor 9%, transparent);
+  }
+  .reader-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font: 1.12rem/1 var(--font-display);
+    color: var(--color-ink);
+  }
+  .reader-toggle svg { color: var(--color-amber); }
+  :global([data-theme=dawn]) .moon, :global([data-theme=dusk]) .sun { display: none; }
+  #reading-settings {
+    position: fixed;
+    inset: calc(var(--header-h) + .5rem) auto auto max(.75rem, (100vw - 69rem) / 2);
+    margin: 0;
+    padding: var(--space-s);
+    width: min(21rem, 100vw - 1.5rem);
+    max-height: calc(100dvh - var(--header-h) - 1.5rem);
+    overflow: auto;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-3);
+    font: .92rem var(--font-ui);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; }
+  .panel-head > button { font-size: 1.5rem; }
+  .sample {
+    font: calc(1.16rem * var(--story-scale, 1))/var(--story-leading, 1.68) var(--story-font, var(--font-body));
+    text-align: center;
+    text-wrap: balance;
+    margin-block: var(--space-s);
+  }
+  .fonts, .size { display: grid; grid-template-columns: 1.2fr 1fr 1fr; }
+  [data-font=body] { font-family: var(--font-body); }
+  [data-font=display] { font-family: var(--font-display); }
+  .size { grid-template-columns: repeat(3, 1fr); margin-block: .5rem; border-block: 1px solid var(--color-border); }
+  [data-spacing] { width: 100%; }
+  [data-spacing]::before { content: '↕'; margin-right: .5rem; }
+  [data-spacing][aria-pressed=true]::after { content: ' ✓'; }
+  @media print, (scripting: none) { .reader-toggle, #reading-settings { display: none !important; } }
+</style>
+
+<script>
+  // Keep the same passage under the reader's eye when adjusting type mid-post.
+  const prose = document.querySelector<HTMLElement>('[data-reading-body]');
+  function adjustType(property: string, value: string) {
+    const line = innerHeight * .35;
+    const anchor = prose && prose.getBoundingClientRect().top < line
+      ? Array.from(prose.children).find(child => child.getBoundingClientRect().bottom > line)
+      : undefined;
+    const before = anchor?.getBoundingClientRect();
+    document.documentElement.style.setProperty(property, value);
+    if (anchor && before && before.height) {
+      // Reduced-motion styles can defer inherited font changes by one frame.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const after = anchor.getBoundingClientRect();
+        const fraction = Math.max(0, (line - before.top) / before.height);
+        scrollBy({ top: after.top - before.top + fraction * (after.height - before.height), behavior: 'instant' });
+      }));
+    }
+  }
+
+  // Text size — persisted per reader.
+  const KEY = 'ht-story-scale';
+  const MIN = 0.9, MAX = 1.6, STEP = 0.1;
+  let scale = 1;
+  try {
+    const saved = parseFloat(localStorage.getItem(KEY) || '');
+    if (saved >= MIN && saved <= MAX) scale = saved;
+  } catch {}
+  const readout = document.querySelector<HTMLElement>('[data-scale-readout]');
+  const paint = () => { if (readout) readout.textContent = `${Math.round(scale * 100)}%`; };
+  paint();
+  document.querySelectorAll<HTMLButtonElement>('[data-scale]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const action = btn.dataset.scale;
+      scale = action === 'inc' ? scale + STEP : action === 'dec' ? scale - STEP : 1;
+      scale = Math.min(MAX, Math.max(MIN, Math.round(scale * 10) / 10));
+      adjustType('--story-scale', String(scale));
+      paint();
+      try { localStorage.setItem(KEY, String(scale)); } catch {}
+    });
+  });
+
+  const spacing = document.querySelector<HTMLButtonElement>('[data-spacing]');
+  const root = document.documentElement.style;
+  if (spacing) {
+    spacing.ariaPressed = String(!!root.getPropertyValue('--story-leading'));
+    spacing.onclick = () => {
+      const wide = spacing.ariaPressed !== 'true';
+      spacing.ariaPressed = String(wide);
+      adjustType('--story-leading', wide ? '2' : '');
+      try { localStorage.setItem('ht-spacing', wide ? 'wide' : 'normal'); } catch {}
+    };
+  }
+
+  const fonts = document.querySelectorAll<HTMLButtonElement>('[data-font]');
+  function syncFonts() {
+    const font = root.getPropertyValue('--story-font') || 'var(--font-body)';
+    fonts.forEach(button => button.ariaPressed = String(font === `var(--font-${button.dataset.font})`));
+  }
+  syncFonts();
+  fonts.forEach(button => button.addEventListener('click', () => {
+    const font = button.dataset.font!;
+    adjustType('--story-font', `var(--font-${font})`);
+    try { localStorage.setItem('ht-font', font); } catch {}
+    syncFonts();
+  }));
+</script>

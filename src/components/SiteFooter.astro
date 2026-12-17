@@ -1,4 +1,5 @@
 ---
+import ThemeSwitch from './ThemeSwitch.astro';
 const year = new Date().getFullYear();
 const links = [
   { href: '/archive/', label: 'archive' },
@@ -19,6 +20,7 @@ const links = [
       <nav aria-label="Footer">
         {links.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
+      <ThemeSwitch />
     </div>
     <p class="eot">// end of transmission</p>
   </div>

@@ -1,7 +1,6 @@
 @import "./tokens.css";
 
 html {
-  color-scheme: dark;
   scroll-padding-top: calc(var(--header-h) + 1.5rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -336,7 +335,16 @@ mark {
   padding: 0 0.1em;
 }
 
-body[data-reading]::after { display: none; }
+html[data-theme="dawn"] body {
+  background:
+    radial-gradient(ellipse 60% 36rem at 15% 0, var(--sky-warm), transparent),
+    radial-gradient(ellipse 55% 38rem at 100% 0, var(--sky-cool), transparent),
+    var(--color-bg);
+}
+html[data-theme="dawn"] body[data-reading] {
+  background: radial-gradient(ellipse 60rem 48rem at 50% 12rem, var(--color-surface), transparent), var(--color-bg);
+}
+html[data-theme="dawn"] body::after, body[data-reading]::after { display: none; }
 
 /* Focus ring — bioluminescent */
 *:focus-visible {

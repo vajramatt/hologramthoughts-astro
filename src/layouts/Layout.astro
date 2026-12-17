@@ -61,7 +61,7 @@ const canonical = canonicalUrl ?? `${SITE}${Astro.url.pathname}`;
 const mdPath = Astro.url.pathname.startsWith('/blog/') ? `${Astro.url.pathname.replace(/\/?$/, "/")}index.md` : null;
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dawn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -69,8 +69,22 @@ const mdPath = Astro.url.pathname.startsWith('/blog/') ? `${Astro.url.pathname.r
     <meta name="description" content={description} />
     <meta name="author" content="Matthew Williamson" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1a1b26" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F3EFE4" />
+    <script is:inline>
+      try {
+        const style = document.documentElement.style;
+        const font = localStorage.getItem('ht-font');
+        if (['body', 'display', 'ui'].includes(font)) style.setProperty('--story-font', `var(--font-${font})`);
+        if (localStorage.getItem('ht-spacing') === 'wide') style.setProperty('--story-leading', '2');
+        const size = parseFloat(localStorage.getItem('ht-story-scale') || '');
+        if (size >= .9 && size <= 1.6) style.setProperty('--story-scale', String(size));
+        if (localStorage.getItem('theme') === 'dusk') {
+          document.documentElement.dataset.theme = 'dusk';
+          document.querySelector('meta[name="theme-color"]').content = '#0D1520';
+        }
+      } catch {}
+    </script>
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sky1" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sky1" />
