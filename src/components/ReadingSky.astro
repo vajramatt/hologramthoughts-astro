@@ -1,0 +1,36 @@
+---
+// A small night landscape from the archive sky, with a different star field per entry.
+const { slug } = Astro.props;
+let seed = Array.from(String(slug)).reduce((n, c) => (31 * n + c.charCodeAt(0)) % 2147483647, 1);
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const stars = Array.from({length: 42}, () => ({
+  cx: 34 + random() * 292, cy: 4 + random() * 48, r: .32 + random() ** 4 * 1.1,
+}));
+---
+<svg viewBox="0 0 360 92" aria-hidden="true">
+  <defs>
+    <linearGradient id="disc" x2="0" y2="1">
+      <stop stop-color="var(--color-ink)" />
+      <stop offset=".48" stop-color="var(--color-magenta)" />
+      <stop offset="1" stop-color="var(--color-amber-bright)" />
+    </linearGradient>
+    <radialGradient id="mist">
+      <stop stop-color="var(--color-magenta)" stop-opacity=".38"/>
+      <stop offset="1" stop-color="var(--color-blue)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="180" rx="156" ry="40" cy="45" fill="url(#mist)" />
+  {stars.map(star => <circle {...star} fill="var(--color-ink)" />)}
+  <circle cx="180" cy="37" r="25" fill="url(#disc)"/>
+  <g fill="var(--color-bg)" stroke-width="1" stroke-linejoin="round">
+    <path stroke="var(--color-magenta)" d="M45 58l34-13 12 4 21-14 29 18 10-3 27 13 30-20 10 3 29-18 26 17 12-3 32 16"/>
+    <path stroke="var(--color-blue)" d="M22 62l45-10 17 4 14-6 17 6 19-11 38 20 18-3 35-10 11 2 25-17 26 16 9-3 43 12"/>
+    <path stroke="var(--color-cyan)" stroke-opacity=".7" d="M2 67q51-1 81-6t59 4q39 7 95-5t61 0l60 7"/>
+  </g>
+  <path stroke="url(#disc)" stroke-linecap="round" d="M156 72h34m5 0h9m-38 4h8m4 0h15m-22 4h13m4 0h3m-14 5h6"/>
+</svg>
+<style>
+  svg { width: min(100%, 22rem); margin: 0 auto var(--space-s); }
+  @media (max-width: 640px) { svg { width: 15rem; } }
+  @media print { svg { display: none; } }
+</style>

@@ -9,6 +9,9 @@ describe('shouldShowDeck', () => {
   it('hides a description that is just the opening of the body', () => {
     expect(shouldShowDeck('A good friend and i had a conversation a few days ago that I think is worth sharing', body)).toBe(false);
   });
+  it('hides a deck repeating the first sentence before diverging', () => {
+    expect(shouldShowDeck('I built a breathing orb to sit between my commits. More here.', 'I built a breathing orb to sit between my commits. A few hundred lines.')).toBe(false);
+  });
   it('hides truncated descriptions', () => {
     expect(shouldShowDeck('A poem about letting go and le...', 'Something else entirely.')).toBe(false);
     expect(shouldShowDeck('A poem about letting go and le…', 'Something else entirely.')).toBe(false);

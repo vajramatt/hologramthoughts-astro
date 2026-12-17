@@ -10,58 +10,45 @@ type PagesFunction = (context: {
   next: () => Promise<Response>;
 }) => Promise<Response>;
 
-function addMarkdownHeaders(response: Response, body: string): Response {
-  const headers = new Headers(response.headers);
-  headers.set('Content-Type', 'text/markdown; charset=utf-8');
-  headers.set('x-markdown-tokens', String(Math.ceil(body.length / 4)));
-  headers.set('Content-Signal', 'ai-input=yes, search=yes');
-  headers.set('Cache-Control', 'public, max-age=3600');
-  return new Response(body, { status: response.status, headers });
+function prefersMarkdown(accept: string) {
+  let html = 0, markdown = 0;
+  for (const range of accept.toLowerCase().split(',')) {
+    const [type, ...params] = range.split(';').map(part => part.trim());
+    const q = Number(params.find(param => param.startsWith('q='))?.slice(2) ?? 1);
+    if (type === 'text/markdown') markdown = Math.max(markdown, q);
+    if (type === 'text/html') html = Math.max(html, q);
+  }
+  return markdown > 0 && markdown >= html;
 }
 
-export const onRequest: PagesFunction = async (context) => {
-  const { request, env } = context;
+export const onRequest: PagesFunction = async ({ request, env, next }) => {
   const url = new URL(request.url);
-  const pathname = url.pathname;
-  const accept = request.headers.get('Accept') || '';
-  const wantsMarkdown = accept.includes('text/markdown') || url.searchParams.has('format') && url.searchParams.get('format') === 'md';
+  const post = url.pathname.match(/^\/blog\/([A-Za-z0-9._~-]+)\/?$/);
+  const direct = url.pathname === '/agent-index.md' || /^\/blog\/[A-Za-z0-9._~-]+\/index\.md$/.test(url.pathname);
+  if ((!post && !direct) || !['GET', 'HEAD'].includes(request.method)) return next();
 
-  // Only intercept requests that want markdown
-  if (!wantsMarkdown) {
-    return context.next();
-  }
-
-  // Handle blog post requests: /blog/[slug]/ → serve /blog/[slug]/index.md
-  const blogMatch = pathname.match(/^\/blog\/([^/]+)\/?$/);
-  if (blogMatch) {
-    const slug = blogMatch[1];
+  let markdown: Response | undefined;
+  if (post && (url.searchParams.get('format') === 'md' || prefersMarkdown(request.headers.get('Accept') ?? ''))) {
+    const asset = new URL(`/blog/${post[1]}/index.md`, url);
     try {
-      // Fetch the pre-generated markdown from static assets
-      const mdUrl = new URL(`/blog/${slug}/index.md`, request.url);
-      const mdResponse = await env.ASSETS.fetch(new Request(mdUrl));
-
-      if (mdResponse.ok) {
-        const body = await mdResponse.text();
-        return addMarkdownHeaders(mdResponse, body);
-      }
+      const result = await env.ASSETS.fetch(new Request(asset));
+      if (result.ok && !result.headers.get('Content-Type')?.includes('text/html')) markdown = result;
     } catch {
-      // Fall through to normal handling if .md not found
+      // Keep the HTML page available if the Markdown asset is missing.
     }
-
-    // No markdown version available — return normal HTML
-    return context.next();
   }
-
-  // Handle agent index: /agent-index.md
-  if (pathname === '/agent-index.md') {
-    const response = await context.next();
-    if (response.ok) {
-      const body = await response.text();
-      return addMarkdownHeaders(response, body);
+  const response = markdown ?? await next();
+  const headers = new Headers(response.headers);
+  if (post) headers.append('Vary', 'Accept');
+  let body: BodyInit | null = response.body;
+  if ((direct || markdown) && response.status === 200) {
+    headers.set('Content-Type', 'text/markdown; charset=utf-8');
+    headers.set('Content-Signal', 'ai-input=yes, search=yes');
+    headers.set('Cache-Control', 'public, max-age=3600');
+    if (request.method === 'GET') {
+      body = await response.text();
+      headers.set('x-markdown-tokens', String(Math.ceil(body.length / 4)));
     }
-    return response;
   }
-
-  // Everything else: pass through
-  return context.next();
+  return new Response(request.method === 'HEAD' ? null : body, { status: response.status, headers });
 };

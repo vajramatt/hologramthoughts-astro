@@ -34,7 +34,7 @@ const n = items.length;
     )}
 
     {n > 0 && (
-      <ul class:list={['rn-grid', `n${n}`]}>
+      <ul class="rn-grid">
         {items.map(({ post, rationale }) => {
           const type = (post!.data.contentType ?? 'reflection') as ContentType;
           return (
@@ -80,42 +80,33 @@ const n = items.length;
   .series-next strong { font: 480 var(--step-3)/1.1 var(--font-display); text-wrap: balance; }
   .sn-go { color: var(--color-cyan); font: var(--step--2) var(--font-mono); }
 
-  .rn-grid {
-    display: grid;
-    gap: var(--space-xs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rn-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .rn-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rn-grid.n1 { grid-template-columns: 1fr; }
-  li { display: flex; }
+  .rn-grid { margin: 0; padding: 0; list-style: none; }
   .rn-grid a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    width: 100%;
-    padding: var(--space-s) var(--space-s) var(--space-m);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-m);
-    background: var(--tile-bg);
-    box-shadow: var(--shadow-1);
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: .35rem var(--space-s);
+    padding: var(--space-m) 0;
+    border-top: 1px solid var(--color-border-strong);
     color: var(--color-ink);
     text-decoration: none;
-    transition: border-color var(--dur-fast), box-shadow var(--dur-fast) var(--ease-grow), transform var(--dur-fast) var(--ease-grow);
+    overflow-wrap: anywhere;
   }
-  .rn-grid a:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklch, var(--color-cyan) 45%, transparent);
-    box-shadow: var(--shadow-2);
+  .rn-meta {
+    display: grid;
+    grid-row: span 2;
+    align-content: start;
+    gap: .45rem;
+    padding-top: .3rem;
+    color: var(--color-amber);
+    font: var(--step--1)/1.25 var(--font-ui);
   }
-  .rn-meta { display: flex; justify-content: space-between; color: var(--color-amber-bright); font: var(--step--2)/1 var(--font-mono); }
-  .rn-type { color: var(--color-magenta); text-transform: uppercase; letter-spacing: 0.08em; }
-  .rn-grid strong { font: 480 var(--step-1)/1.2 var(--font-display); text-wrap: balance; }
+  .rn-type { color: var(--color-ink-soft); }
+  .rn-grid strong { font: 500 var(--step-1)/1.2 var(--font-display); text-wrap: balance; }
   .rn-grid a:hover strong { color: var(--color-cyan); }
-  .rn-grid p { margin: 0; color: var(--color-ink-soft); font: italic var(--step--1)/1.5 var(--font-body); }
-  @media (max-width: 760px) {
-    .rn-grid.n3, .rn-grid.n2 { grid-template-columns: 1fr; }
+  .rn-grid p { margin: 0; color: var(--color-ink-soft); font: 1.06rem/1.5 var(--font-body); }
+  @media (max-width: 520px) {
+    .rn-grid a { display: block; }
+    .rn-meta { display: flex; margin-bottom: .5rem; padding: 0; }
+    .rn-grid p { margin-top: .35rem; }
   }
 </style>

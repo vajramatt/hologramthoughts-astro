@@ -336,11 +336,7 @@ mark {
   padding: 0 0.1em;
 }
 
-/* Atmosphere dial — once a reader is deep in a post, the circuit substrate and
-   scanfield step back so the text owns the screen. Toggled by Layout script. */
-body::after { transition: opacity 1.2s var(--ease-breathe); }
-body.reading-deep .circuit-substrate { opacity: 0.4; }
-body.reading-deep::after { opacity: 0.018; }
+body[data-reading]::after { display: none; }
 
 /* Focus ring — bioluminescent */
 *:focus-visible {

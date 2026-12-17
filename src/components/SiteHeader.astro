@@ -153,7 +153,7 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
   .rt-prompt { color: var(--color-green); font: 0.72rem var(--font-mono); }
   .rt-text { overflow: hidden; text-overflow: ellipsis; }
   :global(.site-header.is-reading) .reading-title { opacity: 1; transform: translate(-50%, -50%); }
-  :global(.site-header.is-reading) .desktop-nav .nav-link:not(.search-trigger) { opacity: 0; pointer-events: none; }
+  :global(.site-header.is-reading) .desktop-nav .nav-link:not(.search-trigger) { visibility: hidden; opacity: 0; pointer-events: none; }
   .desktop-nav .nav-link { transition: color var(--dur-fast) var(--ease-grow), opacity var(--dur-med) var(--ease-grow); }
 
   .reading-meter {
@@ -276,7 +276,7 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     .term-caret, .brand:is(:hover, :focus-visible) .term-caret { animation: none; opacity: 1; }
   }
   @media (max-width: 1000px) {
-    :global(.site-header.is-reading) .brand { opacity: 0; pointer-events: none; }
+    :global(.site-header.is-reading) .brand { visibility: hidden; opacity: 0; pointer-events: none; }
     .reading-title { left: 1.5rem; transform: translate(0, calc(-50% + 6px)); max-width: calc(100% - 12rem); }
     :global(.site-header.is-reading) .reading-title { transform: translate(0, -50%); }
     .rm-left { display: none; }
@@ -346,7 +346,7 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     const update = () => {
       queued = false;
       const r = body.getBoundingClientRect();
-      const total = r.height - window.innerHeight * 0.6;
+      const total = r.height - window.innerHeight * 0.65;
       const p = Math.min(1, Math.max(0, (-r.top + window.innerHeight * 0.25) / Math.max(1, total)));
       bar.style.setProperty('--progress', p.toFixed(4));
       if (left && minutes >= 3) {
@@ -356,6 +356,7 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener('scroll', onScroll, { passive: true });
+    new ResizeObserver(onScroll).observe(body);
     addEventListener('resize', onScroll, { passive: true });
     update();
   }

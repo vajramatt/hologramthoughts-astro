@@ -1,13 +1,8 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { publishedPosts, urlOf } from '../utils/posts';
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-
-  // Sort by date descending
-  posts.sort((a, b) =>
-    new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf()
-  );
+  const posts = await publishedPosts();
 
   // Group by category
   const byCategory = new Map<string, typeof posts>();
@@ -38,7 +33,7 @@ export const GET: APIRoute = async () => {
     const date = formatDate(post.data.pubDate);
     const cats = post.data.categories?.join(', ') || '';
     const tags = post.data.tags?.length ? ` | tags: ${post.data.tags.join(', ')}` : '';
-    lines.push(`- **[${post.data.title}](/blog/${post.slug}/)** (${date}) — ${cats}${tags}`);
+    lines.push(`- **[${post.data.title}](${urlOf(post)}index.md)** (${date}) — ${cats}${tags}`);
   }
 
   lines.push('', '---', '');
@@ -58,7 +53,7 @@ export const GET: APIRoute = async () => {
 
     lines.push(`## ${cat} (${catPosts.length})`, '');
     for (const post of catPosts) {
-      lines.push(`- [${post.data.title}](/blog/${post.slug}/)`);
+      lines.push(`- [${post.data.title}](${urlOf(post)}index.md)`);
     }
     lines.push('');
   }
@@ -68,7 +63,7 @@ export const GET: APIRoute = async () => {
     if (categoryOrder.includes(cat)) continue;
     lines.push(`## ${cat} (${catPosts.length})`, '');
     for (const post of catPosts) {
-      lines.push(`- [${post.data.title}](/blog/${post.slug}/)`);
+      lines.push(`- [${post.data.title}](${urlOf(post)}index.md)`);
     }
     lines.push('');
   }

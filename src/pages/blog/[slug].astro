@@ -1,4 +1,5 @@
 ---
+import ReadingSky from '../../components/ReadingSky.astro';
 import Layout from '../../layouts/Layout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import ThemeChipStrip from '../../components/ThemeChipStrip.astro';
@@ -95,6 +96,7 @@ const jsonLd = blogPostingGraph({
   <script is:inline>
     (() => {
       try {
+        if (localStorage.getItem('ht-spacing') === 'wide') document.documentElement.style.setProperty('--leading', '2');
         const v = parseFloat(localStorage.getItem('ht-story-scale') || '');
         if (v >= 0.9 && v <= 1.6) document.documentElement.style.setProperty('--story-scale', String(v));
       } catch {}
@@ -103,44 +105,31 @@ const jsonLd = blogPostingGraph({
 
   <article class:list={['post', `post-${contentType}`, hasToc && 'has-toc']}>
     <header class="post-head">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/archive/">archive</a><span aria-hidden="true">/</span><a href={`/archive/#year-${year}`}>{year}</a><span aria-hidden="true">/</span><span class="crumb-here">entry {String(entryNumber).padStart(3, '0')} of {archiveSize}</span>
-      </nav>
-
-      <p class="kicker post-kicker">
-        <span class="signal-dot" aria-hidden="true"></span>
-        <span>{typeLabel}</span>
-        {inSeries && <><span aria-hidden="true">·</span><span class="kicker-series">{post.data.series}, part {seriesIndex + 1} of {seriesParts.length}</span></>}
-      </p>
-
+      <ReadingSky slug={routeSlug(post)} />
       <h1 data-reading-start>{post.data.title}</h1>
       {showDeck && <p class="deck">{post.data.description}</p>}
 
       <div class="meta-line">
-        <time datetime={pub.toISOString()}>{dateStr}</time>
+        <span class="byline">Matthew Williamson</span>
+        <a href={`/archive/?year=${year}`}><time datetime={pub.toISOString()}>{dateStr}</time></a>
         {readingTime && <span>{readingTime} min read</span>}
-        {wordCount && <span>{wordCount.toLocaleString()} words</span>}
-        <span class="byline"><span class="tok-key">author</span><span class="tok-punct">: </span><span class="tok-string">Matthew Williamson</span></span>
       </div>
 
       <div class="toolbar">
-        {categories.length > 0 && (
-          <ul class="cats" aria-label="Categories">
-            {categories.map((c) => (
-              <li><a href={`/categories/${categorySlug(c)}/`} style={`--category: ${categoryColor(c)}`}>{c}</a></li>
-            ))}
-          </ul>
-        )}
-        <div class="tools">
-          <div class="story-scale" role="group" aria-label="Text size">
-            <button type="button" data-scale="dec" aria-label="Smaller text">A−</button>
-            <button type="button" data-scale="reset" aria-label="Reset text size"><span data-scale-readout>100%</span></button>
-            <button type="button" data-scale="inc" aria-label="Larger text">A+</button>
+        <details class="preferences">
+          <summary><span aria-hidden="true">Aa</span> <span>Reading settings</span></summary>
+          <div class="settings">
+            <div class="story-scale" role="group" aria-label="Text size">
+              <button type="button" data-scale="dec" aria-label="Smaller text">A−</button>
+              <button type="button" data-scale="reset" aria-label="Reset text size"><span data-scale-readout>100%</span></button>
+              <button type="button" data-scale="inc" aria-label="Larger text">A+</button>
+            </div>
+            <button type="button" data-spacing aria-pressed="false">Extra line spacing</button>
           </div>
-          <button type="button" class="share" data-share={canonicalUrl} data-share-title={post.data.title}>
-            <span data-share-label>share</span>
-          </button>
-        </div>
+        </details>
+        <button type="button" class="share" data-share={canonicalUrl} data-share-title={post.data.title}>
+          <span data-share-label aria-live="polite">Share</span>
+        </button>
       </div>
 
       {inSeries && (
@@ -168,14 +157,25 @@ const jsonLd = blogPostingGraph({
           <TableOfContents headings={headings} variant="rail" />
         </aside>
       )}
-      <div class="post-body" data-reading-body data-minutes={readingTime ?? 0}>
+      <div class="post-body">
         {hasToc && <div class="toc-inline-wrap"><TableOfContents headings={headings} variant="inline" /></div>}
-        <div class="post-content">
+        <div class="post-content" data-reading-body data-minutes={readingTime ?? 0}>
           <Content />
         </div>
 
-        <div class="end-mark" data-reading-end aria-hidden="true"><span></span><b>◇</b><span></span></div>
+        <div class="end-mark" aria-hidden="true"><span></span><b>◇</b><span></span></div>
 
+        <footer class="colophon">
+          <p>{typeLabel} · Entry {entryNumber} of {archiveSize}{wordCount ? ` · ${wordCount.toLocaleString()} words` : ''}</p>
+          <a type="text/markdown" href={`${url}index.md`}>Markdown</a>
+          {categories.length > 0 && (
+            <ul class="cats" aria-label="Categories">
+              {categories.map((c) => (
+                <li><a href={`/categories/${categorySlug(c)}/`} style={`--category: ${categoryColor(c)}`}>{c}</a></li>
+              ))}
+            </ul>
+          )}
+        </footer>
         <ThemeChipStrip themeIds={sidecar.themeIds} />
         <RelatedPosts related={sidecar.related} seriesNext={seriesNext} />
 
@@ -207,40 +207,17 @@ const jsonLd = blogPostingGraph({
     --col: min(100%, 41rem);
     --rail: 13.5rem;
   }
-  .post-head, .post-grid {
+  .post-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--col) minmax(0, 1fr);
-    column-gap: var(--space-xl);
+    column-gap: var(--space-l);
   }
-  .post-head > * { grid-column: 2 / 4; max-width: 52rem; }
-  .post-head > .deck, .post-head > .toolbar, .post-head > .series-box, .post-head > .meta-line { grid-column: 2; max-width: none; }
-
   .post-head {
-    padding: var(--space-s) 0 var(--space-l);
+    max-width: 54rem;
+    margin: 0 auto var(--space-l);
+    text-align: center;
+    overflow-wrap: anywhere;
   }
-  .crumbs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: var(--space-m);
-    color: var(--color-ink-faint);
-    font: var(--step--2)/1.4 var(--font-mono);
-    letter-spacing: 0.06em;
-  }
-  .crumbs a { color: var(--color-ink-soft); text-decoration: none; }
-  .crumbs a:hover { color: var(--color-cyan); }
-  .crumb-here { color: var(--color-ink-faint); }
-
-  .post-kicker { margin-bottom: var(--space-xs); }
-  .kicker-series { color: var(--color-green); text-transform: none; letter-spacing: 0.04em; }
-  .signal-dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: var(--color-green);
-    box-shadow: 0 0 12px color-mix(in oklch, var(--color-green) 70%, transparent);
-  }
-
   h1 {
     margin: 0;
     color: var(--color-ink);
@@ -252,38 +229,55 @@ const jsonLd = blogPostingGraph({
     text-wrap: balance;
   }
   .deck {
-    margin: var(--space-s) 0 0;
+    max-width: 38rem; margin: var(--space-s) auto 0;
     color: var(--color-ink-soft);
     font: italic var(--step-1)/1.5 var(--font-body);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
-  .meta-line {
+  .meta-line, .toolbar, .settings, .colophon {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 1.1rem;
-    margin-top: var(--space-m);
-    color: var(--color-ink-soft);
-    font: var(--step--2)/1.5 var(--font-mono);
-    letter-spacing: 0.04em;
-  }
-  .meta-line > time, .meta-line > span:not(.byline) { color: var(--color-amber-bright); }
-  .byline { margin-left: auto; white-space: nowrap; }
-  .tok-key { color: var(--color-magenta); }
-  .tok-punct { color: var(--color-ink-faint); }
-  .tok-string { color: var(--color-green); }
-
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem 1rem;
-    margin-top: var(--space-s);
-    padding: 0.55rem 0;
-    border-block: 1px solid var(--color-border);
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .3rem var(--space-s);
+    font: var(--step--1)/1.5 var(--font-ui);
+    color: var(--color-ink-soft);
   }
+  .meta-line { margin-top: var(--space-s); }
+  .meta-line a { color: inherit; text-decoration: none; }
+  .meta-line a:hover { color: var(--color-cyan); }
+  .byline { color: var(--color-amber); font: italic 1.12rem var(--font-body); }
+  .toolbar { margin-top: var(--space-2xs); align-items: flex-start; }
+  .preferences summary, .share {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 0 .4rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .preferences summary { font: 1.2rem var(--font-display); }
+  .preferences summary span:last-child { font: var(--step--1) var(--font-ui); }
+  summary::-webkit-details-marker { display: none; }
+  .preferences summary:hover, .share:hover, .preferences[open] summary { color: var(--color-cyan); }
+  .preferences[open] { width: 100%; }
+  .settings { margin-top: .35rem; }
+  .story-scale { display: flex; gap: .25rem; }
+  .settings button {
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+    border: 1px solid var(--color-border-strong);
+    padding-inline: .7rem;
+    border-radius: var(--radius-s);
+  }
+  .settings button:hover, .settings button[aria-pressed=true] {
+    color: var(--color-cyan);
+    border-color: currentColor;
+  }
+  .colophon { margin-top: var(--space-m); justify-content: space-between; }
+  .colophon p { margin: 0; }
   .cats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0; padding: 0; list-style: none; }
   .cats a {
     display: inline-flex;
@@ -303,29 +297,10 @@ const jsonLd = blogPostingGraph({
     box-shadow: 0 0 8px var(--category);
   }
   .cats a:hover { color: var(--category); }
-  .tools { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
-  .story-scale { display: flex; gap: 0.25rem; }
-  .story-scale button, .share {
-    min-width: 2.2rem;
-    min-height: 32px;
-    padding: 0 0.5rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 6px;
-    background: color-mix(in oklch, var(--color-surface) 55%, transparent);
-    color: var(--color-ink-soft);
-    font: var(--step--2)/1 var(--font-mono);
-    cursor: pointer;
-    transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
-  }
-  [data-scale-readout] { color: var(--color-amber-bright); font-variant-numeric: tabular-nums; }
-  .story-scale button:hover, .share:hover {
-    color: var(--color-cyan);
-    border-color: var(--color-cyan);
-    background: color-mix(in oklch, var(--color-cyan) 8%, var(--color-surface));
-  }
-
   .series-box {
-    margin-top: var(--space-s);
+    text-align: left;
+    max-width: var(--col);
+    margin: var(--space-s) auto 0;
     border: 1px solid color-mix(in oklch, var(--color-green) 30%, var(--color-border));
     border-radius: 10px;
     background: color-mix(in oklch, var(--color-green) 5%, transparent);
@@ -368,17 +343,18 @@ const jsonLd = blogPostingGraph({
   .toc-inline-wrap { display: none; }
 
   .post-content {
-    color: var(--color-ink);
     font-family: var(--font-body);
-    font-size: calc(clamp(1.08rem, 1.02rem + 0.28vw, 1.22rem) * var(--story-scale, 1));
-    line-height: 1.76;
+    font-size: calc(clamp(1.18rem, 1.1rem + 0.32vw, 1.37rem) * var(--story-scale, 1));
+    line-height: var(--leading, 1.68);
+    overflow-wrap: anywhere;
+    color: color-mix(in oklch, var(--color-ink) 75%, white);
     font-kerning: normal;
     font-variant-ligatures: common-ligatures;
     hanging-punctuation: first;
     text-wrap: pretty;
   }
   .post-content > :global(:first-child) { margin-top: 0; }
-  .post-content :global(p) { margin: 0 0 1.3em; }
+  .post-content :global(p) { margin: 0 0 1.1em; }
 
   .post-content :global(:is(h1, h2, h3, h4, h5, h6)) {
     position: relative;
@@ -395,15 +371,6 @@ const jsonLd = blogPostingGraph({
   .post-content :global(h2) { font-size: 1.55em; }
   .post-content :global(h3) { font-size: 1.25em; }
   .post-content :global(h4) { font-size: 1.08em; }
-  .post-content :global(h2)::before {
-    content: "//";
-    display: block;
-    margin-bottom: 0.35rem;
-    color: var(--color-magenta);
-    font: 0.42em/1 var(--font-mono);
-    letter-spacing: 0.08em;
-  }
-
   .post-content :global(blockquote) {
     margin: 2em 0;
     padding: 0.9em 1.2em 0.9em 1.3em;
@@ -493,7 +460,8 @@ const jsonLd = blogPostingGraph({
     max-width: 34rem;
     font-family: var(--font-display);
     font-size: calc(clamp(1.1rem, 1.04rem + 0.3vw, 1.26rem) * var(--story-scale, 1));
-    line-height: 1.7;
+    line-height: var(--leading, 1.7);
+    margin-inline: auto;
     text-wrap: wrap;
   }
   .post-poetry .post-content :global(p) { margin-bottom: 1.5em; }
@@ -536,23 +504,19 @@ const jsonLd = blogPostingGraph({
   .all-entries a:hover { color: var(--color-cyan); }
 
   @media (max-width: 1180px) {
-    .post-head, .post-grid { grid-template-columns: minmax(0, 1fr) var(--col) minmax(0, 1fr); column-gap: 0; }
+    .post-grid { grid-template-columns: minmax(0, 1fr) var(--col) minmax(0, 1fr); column-gap: 0; }
     .rail { display: none; }
     .toc-inline-wrap { display: block; }
-    .post-head > * { grid-column: 2; max-width: none; }
   }
   @media (max-width: 640px) {
-    .post-head { padding-top: 0; padding-bottom: var(--space-m); }
-    .crumbs { margin-bottom: var(--space-s); }
-    .byline { margin-left: 0; }
-    .toolbar { padding: 0.45rem 0; }
-    .tools { margin-left: 0; width: 100%; justify-content: space-between; }
+    .post-head { margin-bottom: var(--space-m); }
+    .byline { width: 100%; }
     .post-content :global(blockquote) { margin-inline: 0; padding-inline: 1em 0.5em; }
   }
 
   @media print {
-    .crumbs, .toolbar, .series-box, .rail, .toc-inline-wrap, .post-nav, .all-entries, .end-mark { display: none !important; }
-    .post-head, .post-grid { display: block; }
+    .colophon, .toolbar, .series-box, .rail, .toc-inline-wrap, .post-nav, .all-entries, .end-mark { display: none !important; }
+    .post-grid { display: block; }
     .post-content { font-size: 11.5pt; }
   }
 </style>
@@ -580,6 +544,18 @@ const jsonLd = blogPostingGraph({
     });
   });
 
+  const spacing = document.querySelector<HTMLButtonElement>('[data-spacing]');
+  const root = document.documentElement.style;
+  if (spacing) {
+    spacing.ariaPressed = String(!!root.getPropertyValue('--leading'));
+    spacing.onclick = () => {
+      const wide = spacing.ariaPressed !== 'true';
+      spacing.ariaPressed = String(wide);
+      root.setProperty('--leading', wide ? '2' : '');
+      try { localStorage.setItem('ht-spacing', wide ? 'wide' : 'normal'); } catch {}
+    };
+  }
+
   // Share — native sheet where available, otherwise copy the link.
   const share = document.querySelector<HTMLButtonElement>('[data-share]');
   const label = share?.querySelector<HTMLElement>('[data-share-label]');
@@ -590,8 +566,10 @@ const jsonLd = blogPostingGraph({
     try {
       if (coarse && navigator.share) { await navigator.share({ title, url }); return; }
       await navigator.clipboard.writeText(url);
-      if (label) { label.textContent = 'link copied'; setTimeout(() => { label.textContent = 'share'; }, 1800); }
-    } catch { /* dismissed */ }
+      if (label) { label.textContent = 'link copied'; setTimeout(() => { label.textContent = 'Share'; }, 1800); }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) window.prompt('Copy link', url);
+    }
   });
 
   // Contents rail — highlight the last section heading above the reading line.
@@ -611,6 +589,8 @@ const jsonLd = blogPostingGraph({
         else break;
       }
       if (next === current) return;
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
       current?.classList.remove('is-active');
       next?.classList.add('is-active');
       current = next;

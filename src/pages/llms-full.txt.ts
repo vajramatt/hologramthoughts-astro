@@ -1,17 +1,11 @@
 // /llms-full.txt — the complete text of every published post in one file,
 // newest first, each with a small metadata header. For answer engines and
 // agents that prefer one fetch over hundreds.
+import { agentProse } from '../utils/agent-prose';
 import type { APIRoute } from 'astro';
 import { publishedPosts, urlOf, themeNamesFor } from '../utils/posts';
 
 const SITE = 'https://hologramthoughts.com';
-
-const clean = (body: string) =>
-  body
-    .replace(/^(import|export)\s.*$/gm, '')
-    .replace(/<([A-Z][\w.]*)\b[^>]*\/>/gs, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
 
 export const GET: APIRoute = async () => {
   const posts = await publishedPosts();
@@ -36,7 +30,7 @@ export const GET: APIRoute = async () => {
       themes.length ? `- Threads: ${themes.join(', ')}` : '',
       p.data.series ? `- Series: ${p.data.series}${p.data.seriesOrder ? `, part ${p.data.seriesOrder}` : ''}` : '',
       '',
-      clean(p.body),
+      agentProse(p),
       '',
     );
   }

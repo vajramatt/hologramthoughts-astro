@@ -12,7 +12,6 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import remarkToc from 'remark-toc';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import { markdownForAgents } from './src/integrations/markdown-for-agents.ts';
 import { emitThemeIndex } from './src/integrations/emit-theme-index.ts';
 import matter from 'gray-matter';
 import fs from 'node:fs';
@@ -36,7 +35,7 @@ export default defineConfig({
       if (d) item.lastmod = d;
       return item;
     },
-  }), svelte(), mdx(), markdownForAgents(), emitThemeIndex()],
+  }), svelte(), mdx(), emitThemeIndex()],
   vite: { plugins: [tailwind()] },
   devToolbar: {
     enabled: false

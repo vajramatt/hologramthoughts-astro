@@ -56,6 +56,8 @@ export function shouldShowDeck(description: string | undefined | null, body: str
   const pd = plain(d);
   if (!pd) return false;
   const probe = pd.slice(0, PREFIX_CHARS);
-  if (plain(body).startsWith(probe)) return false;
+  const opening = plain(body);
+  const sentence = plain(d.split(/(?<=[.!?])\s/)[0]);
+  if (opening.startsWith(probe) || (sentence.length >= 24 && opening.startsWith(sentence))) return false;
   return true;
 }
