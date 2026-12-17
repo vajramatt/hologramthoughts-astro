@@ -18,7 +18,7 @@ slug: wonderlane-in-nepal
 ---
 My friend, Wonderlane, is on retreat in Nepal right now and will be there for a while to come.  We have shared a few emails back and forth, but last night she sent me this link to her photos.
 
-> (http://www.flickrleech.net/user/wonderlane)
+> [http://www.flickrleech.net/user/wonderlane](http://www.flickrleech.net/user/wonderlane)
 
 The colors, the sites and the content are all amazing.  I feel great just looking at them.
 

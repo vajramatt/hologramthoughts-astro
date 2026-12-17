@@ -2,9 +2,7 @@
 title: Living Forever
 pubDate: '2013-06-15'
 description: >-
-  [caption id="attachment_781" align="alignright" width="300"] Who Wants To Live
-  Forever[/caption] A friend of mine said this to me: Lets do it. Lets live
-  forever...
+  A friend of mine said this to me: Lets do it. Lets live forever...
 categories:
   - "Dharma Writings"
 tags: []

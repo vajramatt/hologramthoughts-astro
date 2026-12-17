@@ -20,6 +20,10 @@ tags:
   - universe
 slug: 113-thoughts-from-the-buddha
 ---
+![Red Amitabha Buddha statue against gold embroidered silk](/images/blog/113-thoughts-from-the-buddha/amitabha-buddha.jpg)
+
+*Image by [Wonderlane](https://www.flickr.com/photos/wonderlane/286620962/)*
+
 1. You yourself, as much as anybody in the entire universe, deserve your love and affection.
 
 2. He is able who thinks he is able.

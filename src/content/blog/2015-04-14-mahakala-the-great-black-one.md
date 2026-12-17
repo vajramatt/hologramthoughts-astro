@@ -24,4 +24,4 @@ Mahakala was the personal tutelary deity for the Mongol ruler Kublai Khan. His t
 
 The essential nature of Mahakala in the Tibetan pantheon can be gauged from the fact that he is worshipped as the Protector of the tent. Because of the nomadic nature of the Tibetan people, much of their life is spent in arduous and hazardous travel, complicated by the generally hostile environment they live in. During their sojourns, they use the Tent as a temporary abode, making it a very important part of their lives. He is also unquestionably the most vital Dharampala, since every monastery, no matter what the order, has a shrine devoted to this deity.
 
-*Source: (http://www.exoticindiaart.com/wrathful.htm)*
+*Source: [http://www.exoticindiaart.com/wrathful.htm](http://www.exoticindiaart.com/wrathful.htm)*

@@ -18,7 +18,7 @@ Spent yesterday with the family.  Most of the day was just at home with my wife 
 
 Late in the day we went to my mom's house for dinner with my brother and sister and their families, that was nice and low-key as well.
 
-At some point yesterday I started reading a (http://www.fpmt-osel.org/meditate/l4chnres.htm) and thinking more about it.  Clearly I am not an authority on this meditation, nor am I an authority on Chenrezig or even Buddhism, but I do very much like this meditation.  I like how it flows, I like the imagery it creates in my mind and I especially like the way I feel when I am done.
+At some point yesterday I started reading a [meditation on Chenrezig](http://www.fpmt-osel.org/meditate/l4chnres.htm) and thinking more about it.  Clearly I am not an authority on this meditation, nor am I an authority on Chenrezig or even Buddhism, but I do very much like this meditation.  I like how it flows, I like the imagery it creates in my mind and I especially like the way I feel when I am done.
 
 > Rejoicing
 >

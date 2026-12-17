@@ -2,9 +2,7 @@
 title: The Buddha Speaks of Amitabha Sutra
 pubDate: '2014-05-29'
 description: >-
-  [caption id="attachment_898" align="alignright" width="300"] Amitabha By
-  Aloka[/caption] Namo! Homage to the Lotus Pool Assembly of Buddhas and
-  Bodhisattvas As ...
+  Namo! Homage to the Lotus Pool Assembly of Buddhas and Bodhisattvas As ...
 categories:
   - "Dharma Writings"
 tags:

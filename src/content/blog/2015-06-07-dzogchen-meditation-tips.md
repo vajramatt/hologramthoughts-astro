@@ -2,9 +2,7 @@
 title: Dzogchen Meditation Tips
 pubDate: '2015-06-08'
 description: >-
-  [caption id="" align="alignright" width="430"] Sogyal Rinpoche[/caption]
-  Meditation tips from a modern teacher, Sogyal Rinpoche. "In my tradition of
-  meditation,...
+  Meditation tips from a modern teacher, Sogyal Rinpoche. "In my tradition of meditation,...
 categories:
   - "Dharma Writings"
 tags:

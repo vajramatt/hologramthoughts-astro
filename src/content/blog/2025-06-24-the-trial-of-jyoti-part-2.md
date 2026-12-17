@@ -10,7 +10,7 @@ categories:
 tags: []
 slug: the-trial-of-jyoti-part-2
 ---
-If you found this without reading Part 1, it is (https://www.hologramthoughts.com/fiction/the-trial-of-jyoti-part-1/).
+If you found this without reading Part 1, it is [here](/blog/the-trial-of-jyoti-part-1/).
 
 ---
 

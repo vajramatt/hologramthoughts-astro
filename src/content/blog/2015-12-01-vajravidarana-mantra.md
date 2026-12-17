@@ -26,3 +26,6 @@ once you do this, you'll truly have something
 
 **big time**: Vajra power, healing, purification, direct insight into reality, smashing ability, cutting ability, energizing and augmenting ability...
 
+![Green Vajravidarana seated on a pink lotus](/images/blog/vajravidarana-mantra/vajravidarana.jpg)
+
+![Vajravidarana at the center of a multicolored mandala](/images/blog/vajravidarana-mantra/mandala.jpg)

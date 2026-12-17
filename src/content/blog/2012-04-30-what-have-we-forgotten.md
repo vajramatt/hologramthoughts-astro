@@ -57,12 +57,12 @@ Links:
 
 
 
-- (http://news.nationalgeographic.com/news/2007/09/070919-sunken-city.html)
+- [http://news.nationalgeographic.com/news/2007/09/070919-sunken-city.html](http://news.nationalgeographic.com/news/2007/09/070919-sunken-city.html)
 
 
 
-- (http://www.bibliotecapleyades.net/ancientatomicwar/esp_ancient_atomic_07.htm)
+- [http://www.bibliotecapleyades.net/ancientatomicwar/esp_ancient_atomic_07.htm](http://www.bibliotecapleyades.net/ancientatomicwar/esp_ancient_atomic_07.htm)
 
 
 
-- (http://www.youtube.com/watch?v=BRTA0vKFh_E)
+- [http://www.youtube.com/watch?v=BRTA0vKFh_E](http://www.youtube.com/watch?v=BRTA0vKFh_E)

@@ -18,7 +18,7 @@ It makes me wonder why people act as they do.  I mean, hey, we all wanted to win
 
 I know I might be coming off like I think we are better than them, and I do not mean to imply that at all.  I am sure they are good people.  I bet if I met them on the street I would even like them.  But there, in the field house while the kids were playing, they acted like fools.
 
-Just the other day I was reading (http://www.amazon.com/gp/redirect.html?ie=UTF8&location=http%3A%2F%2Fwww.amazon.com%2FGood-Life-Death-Tibetan-Reincarnation%2Fdp%2F1573221961&tag=hologramthoug-20&linkCode=ur2&camp=1789&creative=9325) and I was impressed with how the author taught about the Ego.  I guess the ego is what would make someone behave as the parents and kids from the other team acted.
+Just the other day I was reading [Good Life, Good Death: Tibetan Wisdom on Reincarnation](http://www.amazon.com/gp/redirect.html?ie=UTF8&location=http%3A%2F%2Fwww.amazon.com%2FGood-Life-Death-Tibetan-Reincarnation%2Fdp%2F1573221961&tag=hologramthoug-20&linkCode=ur2&camp=1789&creative=9325) and I was impressed with how the author taught about the Ego.  I guess the ego is what would make someone behave as the parents and kids from the other team acted.
 
 The Ego is only concerned with its own happiness.  Nothing and no one else.
 

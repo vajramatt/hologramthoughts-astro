@@ -2,15 +2,16 @@
 title: Stages of Mahamudra
 pubDate: '2015-08-19'
 description: >-
-  [caption id="attachment_1143" align="alignright" width="200"] Tilopa[/caption]
-  At first a yogi feels his mind Is tumbling like a waterfall; In mid-course,
-  like ...
+  At first a yogi feels his mind Is tumbling like a waterfall; In mid-course, like ...
 categories:
   - "Dharma Writings"
 tags:
   - mahamudra
 slug: stages-of-mahamudra
 ---
+![Tilopa seated on a patterned cushion beneath a tree](/images/blog/stages-of-mahamudra/tilopa.jpg)
+
+Tilopa
 
 At first a yogi feels his mind
 Is tumbling like a waterfall;

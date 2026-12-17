@@ -13,7 +13,7 @@ tags:
   - vajra
 slug: his-holiness-karmapa-recalls-how-he-is-an-emanation-of-the-buddha-akshobhya
 ---
-From a Facebook post by my Dharma Grandma, (https://www.facebook.com/amrita.nadi?fref=photo):
+From a Facebook post by my Dharma Grandma, [Amrita Nadi](https://www.facebook.com/amrita.nadi?fref=photo):
 
 [![Portrait of His Holiness the 17th Gyalwang Karmapa](/images/blog/his-holiness-karmapa-recalls-how-he-is-an-emanation-of-the-buddha-akshobhya/11205981-10152866066967634-7852533430547750060-n-thumb.jpg)](/images/blog/his-holiness-karmapa-recalls-how-he-is-an-emanation-of-the-buddha-akshobhya/11205981-10152866066967634-7852533430547750060-n.jpg)
 

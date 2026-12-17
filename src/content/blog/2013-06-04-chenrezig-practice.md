@@ -2,9 +2,7 @@
 title: Chenrezig Practice
 pubDate: '2013-06-04'
 description: >-
-  [caption id="attachment_746" align="alignright" width="285"] The Buddha of
-  Compassion[/caption] Ok, enough of this messing around... I am going to commit
-  myself...
+  Ok, enough of this messing around... I am going to commit myself...
 categories:
   - "Dharma Writings"
 tags:
@@ -25,8 +23,8 @@ Lord Chenrezig is the Buddha of Compassion, and I need him in my life.
 
 
 
-- The Chenrezig Sadhana in a PDF format, provided by the Kagyu Droden Kunchab: (http://www.kdk.org/images/chenrezig_sadhana.pdf).
+- The Chenrezig Sadhana in a PDF format, provided by the Kagyu Droden Kunchab: [PDF](http://www.kdk.org/images/chenrezig_sadhana.pdf).
 
 
 
-- Or this version, a short Chenrezig Sadhana from Lama Kathy Wesley's site: (http://www.lamakathy.net/resources/pdf/chenrezik_short.pdf).
+- Or this version, a short Chenrezig Sadhana from Lama Kathy Wesley's site: [PDF](http://www.lamakathy.net/resources/pdf/chenrezik_short.pdf).

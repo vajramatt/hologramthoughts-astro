@@ -23,4 +23,4 @@ Just as the crow that has flown from the ship, after seeking but finding no land
 
 Unmoved by stimuli, free of hope and fear, the hidden motivations destroyed and the root cut—this is the sky-like Vajra-mind itself."
 
-~(http://en.wikipedia.org/wiki/Saraha)
+~[Saraha](http://en.wikipedia.org/wiki/Saraha)

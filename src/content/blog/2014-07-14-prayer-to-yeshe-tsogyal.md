@@ -2,9 +2,7 @@
 title: Prayer to Yeshe Tsogyal
 pubDate: '2014-07-14'
 description: >-
-  [caption id="attachment_908" align="alignright" width="234"] Yeshe
-  Tsogyal[/caption] Prayer to Yeshe Tsogyal ༈
-  དབྱིངས་ཕྱུག་ཌཱ་ཀིའི་གཙོ་མོ་མཁར་ཆེན་གཟའ། ། yingchu...
+  Prayer to Yeshe Tsogyal ༈ དབྱིངས་ཕྱུག་ཌཱ་ཀིའི་གཙོ་མོ་མཁར་ཆེན་གཟའ། ། yingchu...
 categories:
   - "Dharma Writings"
 tags: []

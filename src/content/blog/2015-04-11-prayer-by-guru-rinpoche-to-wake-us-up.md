@@ -2,9 +2,7 @@
 title: "Prayer by Guru Rinpoche to Wake Us Up!\_"
 pubDate: '2015-04-12'
 description: >-
-  [caption id="attachment_1031" align="alignright" width="300"]
-  Padmasambhava[/caption] "Whatever appears to the eye, The outer universe,
-  inner living beings and ...
+  "Whatever appears to the eye, The outer universe, inner living beings and ...
 categories:
   - "Dharma Writings"
 tags:
@@ -44,6 +42,6 @@ Om Ah Hum Vajra Guru Padma Siddhi Hum!
 
 ~Excerpts from "The Prayer of the Three Kayas by Padmasambhava."
 
-(http://taramandala.org/wp-content/uploads/2012/05/The-Three-Kaya-Prayer-2-18-2011.pdf).
+[PDF version of the Three Kaya Prayer of Guru Rinpoche](http://taramandala.org/wp-content/uploads/2012/05/The-Three-Kaya-Prayer-2-18-2011.pdf).
 
-(https://www.youtube.com/watch?v=ZnXaWj5vUws&feature=youtu.be).
+[Video teaching by Lama Tsultrim Allione](https://www.youtube.com/watch?v=ZnXaWj5vUws&feature=youtu.be).

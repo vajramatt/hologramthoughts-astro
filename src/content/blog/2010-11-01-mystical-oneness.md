@@ -25,4 +25,4 @@ Perhaps the spooky action is really an infentisemal wormhole? Imagine for a mome
 
 The mind boggles...
 
-P.S. My good friend (http://www.wonderlane.com) sent this link to me: (http://en.wikipedia.org/wiki/One-electron_universe) and it resonates with me!
+P.S. My good friend [Linda](http://www.wonderlane.com) sent this link to me: [http://en.wikipedia.org/wiki/One-electron_universe](http://en.wikipedia.org/wiki/One-electron_universe) and it resonates with me!

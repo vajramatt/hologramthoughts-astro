@@ -16,7 +16,7 @@ tags:
   - oil
 slug: anne-korin-seems-smart-to-me
 ---
-Anne Korin gave a talk about the Oil issues that America is facing today.  The (http://news.muckety.com/2008/08/06/anne-korin’s-profile-is-rising-with-the-price-of-crude-oil/4442) is at Muckety, but I wanted to repost it in hopes that more eyes see it.
+Anne Korin gave a talk about the Oil issues that America is facing today.  The [original post](http://news.muckety.com/2008/08/06/anne-korin’s-profile-is-rising-with-the-price-of-crude-oil/4442) is at Muckety, but I wanted to repost it in hopes that more eyes see it.
 
 Check out this quote:
 
@@ -124,31 +124,31 @@ You can watch this talk in these 7 videos posted at YouTube,  I wonder how lo
 
 	
 
-- (http://www.youtube.com/watch?v=7MVwL2PcCG8)
+- [Anne Korin Part 1 of video](http://www.youtube.com/watch?v=7MVwL2PcCG8)
 
 	
 
-- (http://www.youtube.com/watch?v=I8WRq2C31ao)
+- [Anne Korin Part 2 of video](http://www.youtube.com/watch?v=I8WRq2C31ao)
 
 	
 
-- (http://www.youtube.com/watch?v=I8WRq2C31ao)
+- [Anne Korin Part 3 of video](http://www.youtube.com/watch?v=I8WRq2C31ao)
 
 	
 
-- (http://www.youtube.com/watch?v=Ud_E-o2voUE)
+- [Anne Korin Part 4 of video](http://www.youtube.com/watch?v=Ud_E-o2voUE)
 
 	
 
-- (http://www.youtube.com/watch?v=qfSbkiCwv-I)
+- [Anne Korin Part 5 of video](http://www.youtube.com/watch?v=qfSbkiCwv-I)
 
 	
 
-- (http://www.youtube.com/watch?v=s9ua3C0e6Lk)
+- [Anne Korin Part 6 of video](http://www.youtube.com/watch?v=s9ua3C0e6Lk)
 
 	
 
-- (http://www.youtube.com/watch?v=HxZzLyV3Cwg)
+- [Anne Korin Part 7 of video](http://www.youtube.com/watch?v=HxZzLyV3Cwg)
 
 **Korin concluded her speech with this:**
 

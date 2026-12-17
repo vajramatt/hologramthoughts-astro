@@ -2,9 +2,7 @@
 title: Are you ready to meet God?
 pubDate: '2015-07-14'
 description: >-
-  [caption id="attachment_1098" align="aligncenter" width="300"] Mooji[/caption]
-  Are you ready to meet God? Then, right now, don't touch anything, not any
-  idea—ne...
+  Are you ready to meet God? Then, right now, don't touch anything, not any idea—ne...
 categories:
   - "Dharma Writings"
 tags:

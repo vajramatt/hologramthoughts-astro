@@ -11,7 +11,7 @@ tags:
   - artistry
 slug: amazing-talent
 ---
-Pat sent me a (http://mythicmktg.fileburst.com/war/us/home/flash/WAR-pp_2007-07_painting.html), after watching it I decided to post it and share what I think is an amazing talent.
+Pat sent me a [link](http://mythicmktg.fileburst.com/war/us/home/flash/WAR-pp_2007-07_painting.html), after watching it I decided to post it and share what I think is an amazing talent.
 
 I wish I could do that... it always makes me wonder where talent like this comes from.  It's something I think we are born with, but where does that come from?  Why does it manifest itself in various forms throughout the population, and are some of us just talentless?
 

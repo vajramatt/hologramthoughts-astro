@@ -2,9 +2,7 @@
 title: Watch These...
 pubDate: '2008-08-17'
 description: >-
-  [caption id="attachment_181" align="alignleft" width="206"
-  caption="Woman&#39;s Face On The Desert"] [/caption] I first found this clip
-  on YouTube and I was blo...
+  I first found this clip on YouTube and I was blo...
 categories:
   - "Consciousness & Philosophy"
   - "Practice & Inner Life"
@@ -14,11 +12,11 @@ slug: watch-these
 
 I first found this clip on YouTube and I was blown away... it just makes so much sense.
 
-(http://www.youtube.com/watch?v=VjgidAICoQI)
+[Conspiracy of Science - Earth is in fact growing](http://www.youtube.com/watch?v=VjgidAICoQI)
 
 Then, next, I found this movie on YouTube and I was mesmerized... you will be too.
 
-(http://www.youtube.com/watch?v=b9FtT7xTDeE&NR=1)
+[Secret Places on Earth](http://www.youtube.com/watch?v=b9FtT7xTDeE&NR=1)
 
 What do you think?
 

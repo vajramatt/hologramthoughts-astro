@@ -23,4 +23,4 @@ Ayn Rand Interview with Tom Snyder, (1, 2, & 3)
 
 What do you think?
 
-If you would like to see her books on Amazon, please use this link: (http://bit.ly/aynrandamazon)
+If you would like to see her books on Amazon, please use this link: [http://bit.ly/aynrandamazon](http://bit.ly/aynrandamazon)

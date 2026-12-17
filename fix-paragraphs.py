@@ -104,7 +104,9 @@ def wp_content_to_markdown(raw: str) -> str:
 
     # --- WordPress captions and shortcodes ---
     text = re.sub(r"\[caption[^\]]*\](.*?)\[/caption\]", r"\1", text, flags=re.DOTALL)
-    text = re.sub(r"\[/?[a-zA-Z_]+[^\]]*\]", "", text)
+    # This export uses [ad] and [youtube] in addition to captions. A
+    # catch-all shortcode pattern also deletes Markdown labels and prose.
+    text = re.sub(r"\[/?(?:ad|youtube)\](?!\()", "", text, flags=re.IGNORECASE)
 
     # --- Strip remaining HTML tags ---
     text = re.sub(r"<[^>]+>", "", text)

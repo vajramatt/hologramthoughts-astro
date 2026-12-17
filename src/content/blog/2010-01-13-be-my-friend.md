@@ -79,7 +79,7 @@ Just some random reasons that make me a good friend.
 
 	
 
-- multilingual.  I can pick up your language with speed and agility. Everyone has their own language, so I become an expert in ese.
+- multilingual.  I can pick up your language with speed and agility. Everyone has their own language, so I become an expert in [insert your own name here]ese.
 
 	
 

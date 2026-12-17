@@ -2,9 +2,7 @@
 title: Green Tara
 pubDate: '2014-06-12'
 description: >-
-  [caption id="attachment_903" align="alignright" width="239"] Green
-  Tara[/caption] She is the skies and I am the bird, She is the seas, and I the
-  fish, She is th...
+  She is the skies and I am the bird, She is the seas, and I the fish, She is th...
 categories:
   - "Dharma Writings"
 tags:

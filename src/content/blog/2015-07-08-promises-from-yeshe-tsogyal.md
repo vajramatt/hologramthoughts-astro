@@ -2,9 +2,7 @@
 title: Promises from Yeshe Tsogyal
 pubDate: '2015-07-08'
 description: >-
-  [caption id="attachment_1094" align="aligncenter" width="236"] Guru Yeshe
-  Tsogyal[/caption] "What we understand to be phenomena Are but the magical
-  projections ...
+  "What we understand to be phenomena Are but the magical projections ...
 categories:
   - "Dharma Writings"
 tags:

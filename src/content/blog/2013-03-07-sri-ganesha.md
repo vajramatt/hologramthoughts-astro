@@ -2,9 +2,7 @@
 title: Sri Ganesha
 pubDate: '2013-03-07'
 description: >-
-  I wanted to add this because so many people ask me about Sri Ganesha. [caption
-  id="attachment_711" align="alignleft" width="300"] A diagram of Sri
-  Ganesha[/capt...
+  I wanted to add this because so many people ask me about Sri Ganesha.
 categories:
   - "Dharma Writings"
   - "Other"

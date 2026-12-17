@@ -2,9 +2,7 @@
 title: Om Mani Padme Hum Benefits and Explanation
 pubDate: '2014-05-29'
 description: >-
-  [caption id="attachment_761" align="alignright" width="258"]
-  Chenrezig[/caption] Significance of OM, MA, NI, PAD, ME, HUM OM Go for refuge
-  to the Buddha Produce...
+  Significance of OM, MA, NI, PAD, ME, HUM OM Go for refuge to the Buddha Produce...
 categories:
   - "Dharma Writings"
 tags:

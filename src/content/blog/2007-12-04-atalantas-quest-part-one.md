@@ -81,4 +81,4 @@ The god reached out a hand and stayed her from falling lower.
 
 ***
 
-This story continues in (https://www.hologramthoughts.com/2008/06/06/atalantas-quest-part-two/).
+This story continues in [Part two](/blog/atalantas-quest-part-two/).

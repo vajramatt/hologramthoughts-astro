@@ -15,7 +15,7 @@ slug: hanumans-devotion
 ---
 [![Cover of the graphic novel Sundarkaand: Triumph of Hanuman](/images/blog/hanumans-devotion/512iyevxthl-sy346-thumb.jpg)](/images/blog/hanumans-devotion/512iyevxthl-sy346.jpg)
 
-I read a graphic novelization of Hanuman's time in Lanka last night, and I loved it. (http://www.amazon.com/gp/product/9380741707/ref=as_li_ss_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=9380741707&linkCode=as2&tag=hologramthoug-20) is beautiful, easy to read, and leaves the esoteric knowledge for later readings. This, in my opinion, is the easiest introduction to Hanuman and his relationship with Ram, Sita, Ravana, and Lakshman.
+I read a graphic novelization of Hanuman's time in Lanka last night, and I loved it. [Sundarkaand: Triumph of Hanuman: A Graphic Novel Adaptation (Campfire Graphic Novels)](http://www.amazon.com/gp/product/9380741707/ref=as_li_ss_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=9380741707&linkCode=as2&tag=hologramthoug-20) is beautiful, easy to read, and leaves the esoteric knowledge for later readings. This, in my opinion, is the easiest introduction to Hanuman and his relationship with Ram, Sita, Ravana, and Lakshman.
 
 For me, one of the reasons that I love Hanuman is his simple devotion. Yes, Hanuman is almost unimaginably powerful himself. He is the son of the wind, the student of the sun, and an incarnation of Shiva himself; but his devotion and humility is total and sincere.
 

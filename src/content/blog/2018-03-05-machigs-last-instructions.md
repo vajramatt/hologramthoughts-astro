@@ -11,13 +11,13 @@ tags:
   - buddhism
 slug: machigs-last-instructions
 ---
-Mind itself, \
+Mind itself, [natural and co-emergent]
 
 Has no support, has no object:
 
 Let it rest in its natural expanse without any fabrication.
 
-When the bonds \ are released,
+When the bonds [of negative thoughts] are released,
 
 You will be free, there is no doubt.
 

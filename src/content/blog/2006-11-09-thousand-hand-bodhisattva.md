@@ -24,4 +24,4 @@ Sometimes I think about Chenrezig, the blue skinned, four-armed incarnation of t
 
 I quietly chant my mantra, Om Mani Padme Hum, as I slow my mind and try to meditate at night, or in the office while I work and listen to something soft... trying to let go. But I never can let go.
 
-I am not ready to take the (http://www.buddhism.kalachakranet.org/resources/bodhisattva_vows.html) of a Bodhisattva just yet, but soon, maybe even in this lifetime.
+I am not ready to take the [vows](http://www.buddhism.kalachakranet.org/resources/bodhisattva_vows.html) of a Bodhisattva just yet, but soon, maybe even in this lifetime.

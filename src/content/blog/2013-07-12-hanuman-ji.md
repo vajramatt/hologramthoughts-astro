@@ -2,9 +2,7 @@
 title: Hanuman Ji
 pubDate: '2013-07-12'
 description: >-
-  [caption id="attachment_792" align="alignright" width="300"] Sri
-  Hanuman[/caption] How do I express this in words when words fail me? Sanātana
-  Dharma,The Eterna...
+  How do I express this in words when words fail me? Sanātana Dharma,The Eterna...
 categories:
   - "Dharma Writings"
 tags:

@@ -75,4 +75,4 @@ Jyoti was startled by the voice and suddenly felt guilty, for the flower he held
 
 ***
 
-(https://www.hologramthoughts.com/uncategorized/the-trial-of-jyoti-part-2/)
+[Part 2](/blog/the-trial-of-jyoti-part-2/)

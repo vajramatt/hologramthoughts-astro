@@ -32,4 +32,4 @@ Memory and soul combined to call out, no ear could hear this plea, no throat cou
 
 Tree smiled up at Cloud, Sky and Moon and knowing that Mountain, Valley and River below were well, he slept at peace.
 
-*Author's note: A lovely sister piece to mine is (http://www.susanfujiki.com/2011/07/shore-wave-and-moon.html) by Susan Fujiki. We chatted about my story and she mentioned that she would like to write something in this vein, she is amazing. Please read it and comment on her site.*
+*Author's note: A lovely sister piece to mine is [Shore, Wave and Moon](http://www.susanfujiki.com/2011/07/shore-wave-and-moon.html) by Susan Fujiki. We chatted about my story and she mentioned that she would like to write something in this vein, she is amazing. Please read it and comment on her site.*

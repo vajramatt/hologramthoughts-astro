@@ -21,7 +21,7 @@ In the dream I was just getting to mass when a gentleman who is now deceased ask
 
 I started to wonder about our dreams in the shower and then again on the drive to the office, we car pool every day...
 
-Last night when we got home there was a box waiting for me from a friend that I met online. My friend had asked on Facebook if anyone wanted some malas and other assorted items that had been left in his possession by (http://www.bhagavandas.com), an American sadhu and kirtan singer. I had mentioned that I would enjoy working with them and he shipped them to me soon after. The box contained many malas, mala beads, some small pendents, a tiny figurine of Nandi, Shiva's mount, and a book about the Divine Mother with Durga on the cover.
+Last night when we got home there was a box waiting for me from a friend that I met online. My friend had asked on Facebook if anyone wanted some malas and other assorted items that had been left in his possession by [Bhagavan Das](http://www.bhagavandas.com), an American sadhu and kirtan singer. I had mentioned that I would enjoy working with them and he shipped them to me soon after. The box contained many malas, mala beads, some small pendents, a tiny figurine of Nandi, Shiva's mount, and a book about the Divine Mother with Durga on the cover.
 
 Bhagavan Das was the first western student of Neem Karoli Baba, who was also the guru of Ram Dass and Krishna Das.  Not long ago I watched a documentary about Bhagavan Das and while I have no illusions to him being a modern day saint, I do feel that there is energy and karma associated with him.
 

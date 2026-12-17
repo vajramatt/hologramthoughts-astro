@@ -53,3 +53,4 @@ Reprinted from:
 Chenrezig Tibetan Buddhist Center of Philadelphia, Daily Prayers
 Losang Rinpoche, Spiritual Director
 
+![The Dalai Lama with hands joined beneath a blue and gold halo](/images/blog/prayer-of-refuge-and-bodhicitta-the-four-immeasurables/refuge.jpg)

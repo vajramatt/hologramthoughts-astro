@@ -2,9 +2,7 @@
 title: Pure Dzgochen from Padmasambhava through Trungpa
 pubDate: '2015-06-11'
 description: >-
-  [caption id="attachment_1081" align="alignright" width="300"] Dorje
-  Trollo[/caption] "The spiritual force of Padmasambhava as expressed in his
-  manifestation as ...
+  "The spiritual force of Padmasambhava as expressed in his manifestation as ...
 categories:
   - "Dharma Writings"
 tags:

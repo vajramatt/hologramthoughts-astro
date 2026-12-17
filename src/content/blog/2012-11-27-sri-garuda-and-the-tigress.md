@@ -2,9 +2,7 @@
 title: Sri Garuda and the Tigress
 pubDate: '2012-11-27'
 description: >-
-  [caption id="attachment_690" align="alignright" width="300"] Sri Garuda and
-  the Tigress[/caption] From above the clouds he heard her call. The sound was
-  ferocio...
+  From above the clouds he heard her call. The sound was ferocio...
 categories:
   - "Consciousness & Philosophy"
 tags: []

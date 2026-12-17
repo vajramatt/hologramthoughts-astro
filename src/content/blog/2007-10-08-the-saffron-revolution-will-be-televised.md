@@ -28,7 +28,7 @@ On August 19, 2007 Burmese Buddhist monks began a series of peaceful protests ag
 
 I recently received two emails in my inbox that both contained a wonderful amount of information. Links to articles, online petitions and blog posts; all germane to the military crackdown on the Buddhist monks in Burma.
 
-The first email came to me from Kris Ladusau. Kris is a Dharma Teacher at the (http://www.rkok-dharmacenter.org/).
+The first email came to me from Kris Ladusau. Kris is a Dharma Teacher at the [Rissho Kosei Kai Dharma Center of Oklahoma](http://www.rkok-dharmacenter.org/).
 
 > Subject: Proposal for Burma Strategy Just some ideas for a Burma strategy. Cut and paste to your heart’s content. Demands could include:
 >
@@ -44,19 +44,19 @@ The first email came to me from Kris Ladusau. Kris is a Dharma Teacher at the (h
 > 	
 >
 >
-- (http://pol.moveon.org/pac/burma)
+- [http://pol.moveon.org/pac/burma](http://pol.moveon.org/pac/burma)
 >
 >
 > 	
 >
 >
-- (http://www.avaaz.org) (international sister organization to Move-On.Org)
+- [http://www.avaaz.org](http://www.avaaz.org) (international sister organization to Move-On.Org)
 >
 >
 > 	
 >
 >
-- (http://wwwsavemyanmar.com/)
+- [http://wwwsavemyanmar.com](http://wwwsavemyanmar.com/)
 >
 >
 >
@@ -192,7 +192,7 @@ The first email came to me from Kris Ladusau. Kris is a Dharma Teacher at the (h
 > "The more one unites with that which is, the more one becomes absolute
 > compassion."
 
-This email came to me from a friend involved with the (http://www.ktcdallas.org/) in Dallas, Texas.
+This email came to me from a friend involved with the [Karma Thegsum Choling](http://www.ktcdallas.org/) in Dallas, Texas.
 
 > Burma - a collection of posts and petitions.**Perspective - NY Times
 > **[http://www.nytimes.com/aponline/world/AP-Myanmar-What-Next.html](http://www.nytimes.com/aponline/world/AP-Myanmar-What-Next.html)
@@ -201,7 +201,7 @@ This email came to me from a friend involved with the (http://www.ktcdallas.org/
 >
 > [http://www.technewsworld.com/story/59617.html](http://www.technewsworld.com/story/59617.html)
 > Hackers have taken advantage of the worldwide attention centered on the violent protests in Myanmar to further the spread of malware, according to security firm Sophos. A new scam sends its victims e-mail with an attached Microsoft Word document purportedly written by the Dalai Lama supporting the pro-democracy demonstrations in the country. The file, once viewed, opens the PC to malware.**Petition sent in by Catharine Heller
-> **(http://avaaz.org/) and MoveOn.org have launched a petition demanding Burmese
+> **[Avaaz.org](http://avaaz.org/) and MoveOn.org have launched a petition demanding Burmese
 > generals negotiate rather than crush the demonstrators. They're focused on getting United Nations Security Council members--particularly China's Hu Jintao--to intervene.
 > [http://pol.moveon.org/burma/?r_by=&rc=mailto](http://pol.moveon.org/burma/?r_by=&rc=mailto)
 >

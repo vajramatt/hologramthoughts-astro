@@ -13,7 +13,7 @@ tags:
   - oneness
 slug: atalantas-quest-part-two
 ---
-(This is part two in a three part story line.  (https://www.hologramthoughts.com/2007/12/04/atalantas-quest-part-one/).)
+(This is part two in a three part story line.  [Atalanta's Quest Part One is here](/blog/atalantas-quest-part-one/).)
 
 Atalanta stood alone on the beach, watching the ship sail from the shore, when she first heard the sound. Like a great drum being beat, the sound had thudded across the island to her. She was alone, having been cast off the ship by Jason and his crew. Jason was a good leader, a good captain on the *Argo*, but a sore lover at times. Atalanta turned inland, looking for the source of the sound.
 

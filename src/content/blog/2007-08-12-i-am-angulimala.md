@@ -19,7 +19,7 @@ slug: i-am-angulimala
 ---
 I was in church Sunday morning with my family and something dawned on me: I am Angulimala.
 
-Well, I don't really think I am a reincarnation of (http://www.accesstoinsight.org/tipitaka/mn/mn.086.than.html), but I have committed gross sins like Angulimala. In the Buddhist universe I have perhaps even committed the same sins as Angulimala. In that respect I have been every walk of life as well.
+Well, I don't really think I am a reincarnation of [Angulimala](http://www.accesstoinsight.org/tipitaka/mn/mn.086.than.html), but I have committed gross sins like Angulimala. In the Buddhist universe I have perhaps even committed the same sins as Angulimala. In that respect I have been every walk of life as well.
 
 Monk, saint, yogi, thug, braggart, prince and pirate are all open as to occupations I might have had among the myriad past lives I could have lived. I could have been every religion and lived in every corner of the earth. For me, that is something to take solace in. Because I could have lived any of those lives, and hopefully learned along the way, it has prepared me for this current life and the difficulties that I face.
 

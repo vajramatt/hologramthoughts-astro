@@ -50,6 +50,6 @@ My comment: This one is hard...when you realize you are not providing positive e
 **My comment: I try to find quiet time to *stop* thinking every day.  When I first began meditating my mind was like a dog on hot pavement, only seeking to be elsewhere.  Now, I find it easier to slip into the special place where I feel most like myself. **
 **
 
-Dr. Wayne Dyer's PBS presentation on The Power of Intention was brilliantly delivered. He is a joy to watch and listen to.  You can learn more about him here: (http://www.drwaynedyer.com/)
+Dr. Wayne Dyer's PBS presentation on The Power of Intention was brilliantly delivered. He is a joy to watch and listen to.  You can learn more about him here: [http://www.drwaynedyer.com](http://www.drwaynedyer.com/)
 
-(http://www.amazon.com/gp/product/1401902162?ie=UTF8&tag=hologramthoug-20&linkCode=as2&camp=1789&creative=390957&creativeASIN=1401902162). (Click this link to look at or buy this amazing book from Amazon.)
+[The Power of Intention](http://www.amazon.com/gp/product/1401902162?ie=UTF8&tag=hologramthoug-20&linkCode=as2&camp=1789&creative=390957&creativeASIN=1401902162). (Click this link to look at or buy this amazing book from Amazon.)

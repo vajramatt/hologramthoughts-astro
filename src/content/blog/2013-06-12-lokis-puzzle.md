@@ -2,9 +2,7 @@
 title: Loki's Puzzle
 pubDate: '2013-06-12'
 description: >-
-  [caption id="attachment_772" align="alignright" width="184"] Loki stone
-  carving.[/caption] As the clouds slowly gave way to moonlight and stars, Loki
-  shook off ...
+  As the clouds slowly gave way to moonlight and stars, Loki shook off ...
 categories:
   - "Creative Writing"
 tags:

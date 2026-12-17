@@ -2,9 +2,7 @@
 title: Mahakala Vision and Information
 pubDate: '2015-04-10'
 description: >-
-  My friend Robert sent me a message this morning, offering me a vision of
-  Mahakala for my family. This moved me to tears. [caption id="attachment_1028"
-  align="al...
+  My friend Robert sent me a message this morning, offering me a vision of Mahakala for my family. This moved me to tears.
 categories:
   - "Dharma Writings"
 tags:
@@ -71,4 +69,4 @@ SAMAYA JAH: A mantra that invokes the presence of the deity; it is also a confir
 
 OM MAHAKALAYA DEVA-RAKSHA SAMAYA HO BALIM TE KHAHI: This can be translated as “OM (homage to) Mahakala, O protector of devas, (keep) the samaya. Eat this food offering.”
 
-*Source: (http://nalandatranslation.org/offerings/notes-on-the-daily-chants/commentaries/four-armed-mahakala/)*
+*Source: [http://nalandatranslation.org/offerings/notes-on-the-daily-chants/commentaries/four-armed-mahakala/](http://nalandatranslation.org/offerings/notes-on-the-daily-chants/commentaries/four-armed-mahakala/)*

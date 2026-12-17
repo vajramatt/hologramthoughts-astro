@@ -15,7 +15,7 @@ tags:
   - eightfold-path
 slug: the-essence-of-buddhas-teaching
 ---
-> I copied in whole this document from another site; (http://www.lucidcafe.com/library/96jun/buddha2.html).  I did so because all too often web pages that I enjoy and frequent are suddenly gone, and with the web being what it is technologically this should not happen.  Once a page is available, the net should insure that the information contained on that document is always available.
+> I copied in whole this document from another site; [http://www.lucidcafe.com/library/96jun/buddha2.html](http://www.lucidcafe.com/library/96jun/buddha2.html).  I did so because all too often web pages that I enjoy and frequent are suddenly gone, and with the web being what it is technologically this should not happen.  Once a page is available, the net should insure that the information contained on that document is always available.
 
 ### Buddha set forth his teaching in the following doctrine.
 

@@ -10,7 +10,7 @@ categories:
 tags: []
 slug: i-am-brahman
 ---
-(https://twitter.com/#!/lux1008) posted this in a few tweets this morning, and I thoght it worth keeping, and sharing.
+[Clara Llum](https://twitter.com/#!/lux1008) posted this in a few tweets this morning, and I thoght it worth keeping, and sharing.
 
 1. prajnnam brahma - Brahman is pure consciousness
 2. ayamatma brahma - Soul is brahman

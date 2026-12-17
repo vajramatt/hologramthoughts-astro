@@ -92,7 +92,7 @@ const jsonLd = blogPostingGraph({
   jsonLd={jsonLd}
   reading={{ title: post.data.title }}
 >
-  <article class:list={['post', `post-${contentType}`, hasToc && 'has-toc']}>
+  <article class:list={['post', `post-${contentType}`, hasToc && 'has-toc', routeSlug(post) === 'twitter-followers' && 'post-mosaic']}>
     <header class="post-head">
       <ReadingSky slug={routeSlug(post)} body={post.body} hue={categoryColor(categories[0] ?? "Other")} />
       <h1 data-reading-start>{post.data.title}</h1>
@@ -392,6 +392,25 @@ const jsonLd = blogPostingGraph({
     border: 1px solid var(--color-border);
     border-radius: 8px;
   }
+  /* Keep the 2009 follower list readable when only the handle survives. */
+  .post-mosaic .post-content :global(ul) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: var(--space-3xs);
+    list-style: none;
+    padding: 0;
+  }
+  .post-mosaic .post-content :global(li) { margin: 0; padding: 0; }
+  .post-mosaic .post-content :global(li a) {
+    display: grid;
+    place-items: center;
+    min-height: 3.5rem;
+    font: var(--step--1)/1.2 var(--font-ui);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .post-mosaic .post-content :global(img) { margin: 0; }
+
   .post-content :global(table) {
     width: 100%;
     margin: 1.8em 0;

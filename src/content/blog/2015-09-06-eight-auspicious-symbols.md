@@ -10,10 +10,13 @@ categories:
 tags: []
 slug: eight-auspicious-symbols
 ---
+![Eight Buddhist symbols arranged in two rows, beginning with the endless knot and Dharma wheel](/images/blog/eight-auspicious-symbols/eight-symbols.jpg)
 
 In Buddhism these eight symbols of good fortune represent the offerings made by the gods to Shakyamuni Buddha immediately after he attained enlightenment.
 
 Designs of the Eight Auspicious Symbols decorate all manner of sacred and secular Buddhist objects. One finds them embellishing wooden furniture, metalwork, carpets, silk brocades, jewelry, paper, and as wall hangings in temples.
+
+[Picture-From Top Left to Right And Below-Right to Left]
 
 **Endless Knot** - symbolizes the nature of reality where everything is interrelated and only exists as part of a web of karma and its effect. Having no beginning or end, it also represents the infinite wisdom of the Buddha, and the union of compassion and wisdom. Also, it represents the illusory character of time, and long life as it is endless.
 

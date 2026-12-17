@@ -2,9 +2,7 @@
 title: Maxfield Parrish
 pubDate: '2014-08-05'
 description: >-
-  [caption id="attachment_918" align="alignright" width="651"] Enchanted Prince
-  is deeper than you think...[/caption] There is something special about
-  Maxfield Pa...
+  There is something special about Maxfield Pa...
 categories:
   - "Dharma Writings"
 tags:

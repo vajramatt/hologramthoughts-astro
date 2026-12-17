@@ -18,7 +18,7 @@ For the last few days, well, for the last four days now, I have been hearing Pad
 
 I am not well versed with the teachings of this Tibetan saint. I know a little of his story, that he came to Tibet in the 8th century AD. I know that he did magical warfare with the demons of the land that had plagued the people of Tibet, converting them to being Dharma Protectors and swearing them to oaths that they would protect the Dharma and practitioners.
 
-To learn more about him visit the wiki page (http://en.wikipedia.org/wiki/Padmasambhava). I have found this page very useful for understanding what the actual mantra is bringing about, (http://www.rinpoche.com/gurumantra.html).
+To learn more about him visit the wiki page [here](http://en.wikipedia.org/wiki/Padmasambhava). I have found this page very useful for understanding what the actual mantra is bringing about, [Vajra Guru Mantra](http://www.rinpoche.com/gurumantra.html).
 
 I asked two good friends, both strong Vajrayana practitioners what this meant and for their thoughts. One explained to me that I needed to view this as a call from Padmasambhava himself. A 'direct message' if you will. My other friend sad the same and then he asked for me to practice in this manner:
 

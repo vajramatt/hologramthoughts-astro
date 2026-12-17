@@ -2,9 +2,7 @@
 title: Knowing Sri Ganesh
 pubDate: '2012-10-03'
 description: >-
-  [caption id="" align="alignleft" width="227"] Sri Ganesha[/caption] Gayatri
-  Mantra Aum Bhur Bhuvah Swah, Tat Savitur Varenyam Bhargo Devasya Dhimahi,
-  DhiyoYo Na...
+  Gayatri Mantra Aum Bhur Bhuvah Swah, Tat Savitur Varenyam Bhargo Devasya Dhimahi, DhiyoYo Na...
 categories:
   - "Other"
 tags: []

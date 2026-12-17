@@ -14,7 +14,7 @@ tags:
   - web-20
 slug: because-i-love-you
 ---
-I feel amazing and elated after watching this: (http://www.ted.com/talks/view/id/144)
+I feel amazing and elated after watching this: [http://www.ted.com/talks/view/id/144](http://www.ted.com/talks/view/id/144)
 
 This blew me away:[ http://universe.daylife.com/](http://universe.daylife.com/)
 
@@ -25,6 +25,6 @@ I feel happy
 I feel sleepy
 I feel crazy
 
-(http://wefeelfine.org/)
+[We Feel Fine](http://wefeelfine.org/)
 
 The web is so amazing.

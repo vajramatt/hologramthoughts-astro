@@ -16,4 +16,4 @@ slug: nirakara-tattva
 
  
 
-From (http://www.amazon.com/gp/product/0914732218/ref=as_li_ss_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=0914732218&linkCode=as2&tag=hologramthoug-20).
+From [Robert Svoboda's Aghora: At the Left Hand of God](http://www.amazon.com/gp/product/0914732218/ref=as_li_ss_tl?ie=UTF8&camp=1789&creative=390957&creativeASIN=0914732218&linkCode=as2&tag=hologramthoug-20).

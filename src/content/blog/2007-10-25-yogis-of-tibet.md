@@ -17,7 +17,7 @@ slug: yogis-of-tibet
 ---
 I recently found the movie *The Yogis of Tibet*on Stage6.  It is a documentary about the Himalayan kingdom of Tibet and her Buddhist and Bon yogis.
 
-You can watch the movie in its entirety here: (http://stage6.divx.com/Lightyears/video/1585355/Yogis-Of-Tibet).
+You can watch the movie in its entirety here: [Yogis Of Tibet](http://stage6.divx.com/Lightyears/video/1585355/Yogis-Of-Tibet).
 
 This movie shows video from the Chinese invasion of Tibet while it also speaks about the one million Tibetans killed in that invasion and the years since then. Western countries have largely ignored this brutal holocaust in order to appease the Chinese government and promote trade with the commerce engine we know as China.
 

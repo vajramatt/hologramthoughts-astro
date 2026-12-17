@@ -13,7 +13,7 @@ tags:
   - reiki
 slug: reiki-level-1
 ---
-This past Saturday I began my path to Reiki healer.  I met with a Reiki master and after a few hours I asked for and received the attunement for Reiki I.  Way too much for me to go in to here, but follow this link for a good explanation: (http://en.wikipedia.org/wiki/Reiki#First_degree)
+This past Saturday I began my path to Reiki healer.  I met with a Reiki master and after a few hours I asked for and received the attunement for Reiki I.  Way too much for me to go in to here, but follow this link for a good explanation: [http://en.wikipedia.org/wiki/Reiki#First_degree](http://en.wikipedia.org/wiki/Reiki#First_degree)
 
 It is a couple of days now, since my attunement, and I am practicing at night, but after my first 30 days I will know more.  Hopefully I will be able to use it and provide some healing.
 

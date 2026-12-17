@@ -2,9 +2,7 @@
 title: A Modern Shiva Poem
 pubDate: '2013-04-04'
 description: >-
-  [caption id="attachment_739" align="alignright" width="300"] Lord Shiva, in
-  meditation.[/caption] Namaste to He who is the speaker and the listener
-  Namaste to H...
+  Namaste to He who is the speaker and the listener Namaste to H...
 categories:
   - "Dharma Writings"
 tags: []

@@ -13,7 +13,7 @@ tags:
   - mom
 slug: thank-you-mom
 ---
-I was watching people at lunch today, sitting alone in the corner at Taco Bueno[](http://www.tacobueno.com/), eating my bean burritos and thinking. There was a mom feeding her son a taco. He was laughing and having fun which was stressing his mother, but she continued to smile and tell him he was a good boy and that it was alright. She asked him to stop when he tried to drop his taco shell on the floor, and he laughed with her, leaned forward and gave her a messy taco-flavored kiss. It made me think of my mom and how kind she is with her children and grandchildren.
+I was watching people at lunch today, sitting alone in the corner at [Taco Bueno](http://www.tacobueno.com/), eating my bean burritos and thinking. There was a mom feeding her son a taco. He was laughing and having fun which was stressing his mother, but she continued to smile and tell him he was a good boy and that it was alright. She asked him to stop when he tried to drop his taco shell on the floor, and he laughed with her, leaned forward and gave her a messy taco-flavored kiss. It made me think of my mom and how kind she is with her children and grandchildren.
 
 Kindness is something that my mother taught us our whole lives, even though we had no idea class was in session. Whether it was helping with homework or talking to us about our life decisions, mom was there, sitting with us on the couch or on our bed, talking us through it all. I knew that as I grew older and began to make decisions that took me further and further afield, she was still there, a phone call away, when I needed her. That gave me tremendous peace of mind.
 
