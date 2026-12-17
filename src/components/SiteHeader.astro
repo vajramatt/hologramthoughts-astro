@@ -90,7 +90,7 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     height: var(--header-h);
     display: flex;
     align-items: center;
-    gap: .65rem;
+    gap: 1rem;
   }
   .brand { font-size: 1.05rem; transition: opacity var(--dur-med) var(--ease-grow); }
 
@@ -190,7 +190,6 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
   @media (max-width: 389px) {
     .brand { font-size: .9rem; }
     .mobile-menu summary span:first-child { display: none; }
-    .header-inner { padding-inline: .5rem; }
   }
   .mobile-actions { display: none; align-items: center; gap: 0.25rem; }
   .icon-btn {
@@ -285,21 +284,26 @@ const isActive = (href: string) => path.startsWith(href.replace(/\/$/, ''));
     .term-caret, .brand:is(:hover, :focus-visible) .term-caret { animation: none; opacity: 1; }
   }
   @media (min-width: 1001px) {
-    .reading-title { max-width: 41%; }
+    .reading-title { max-width: 39%; }
   }
   @media (max-width: 1000px) {
     :global(.site-header.is-reading) .brand { visibility: hidden; pointer-events: none; }
-    .reading-title { left: 5rem; transform: translate(0, calc(-50% + 6px)); max-width: calc(100% - 15rem); }
+    .reading-title { left: 5.75rem; transform: translate(0, calc(-50% + 6px)); max-width: calc(100% - 15rem); }
     :global(.site-header.is-reading) .reading-title { transform: translate(0, -50%); }
     .rm-left { display: none; }
   }
   @media (max-width: 760px) {
     .desktop-nav { display: none; }
     .mobile-actions { display: flex; }
-    .header-inner { gap: .25rem; }
-    .reading-title { left: 4.25rem; max-width: calc(100% - 13.5rem); font-size: .92rem; }
+    .header-inner { gap: .25rem; padding-inline: .75rem; }
+    .brand { margin-left: .5rem; }
+    .reading-title { left: 5rem; max-width: calc(100% - 14rem); font-size: .92rem; }
+  }
+  @media (max-width: 339px) {
+    .brand { font-size: .84rem; margin-left: .25rem; }
   }
   @media (max-width: 389px) {
+    .header-inner { padding-inline: .5rem; }
     .mobile-menu summary { min-width: 44px; justify-content: center; }
   }
 </style>
