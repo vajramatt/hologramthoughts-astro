@@ -4,7 +4,8 @@ import MuseHighlight from '../components/MuseHighlight.astro';
 import ThreadLines from '../components/ThreadLines.astro';
 import { threadSeries } from '../utils/thread-years';
 import PostCard from '../components/PostCard.astro';
-import { metaDescription } from '../utils/deck';
+import HomePassage from '../components/HomePassage.astro';
+import { bodyText, metaDescription } from '../utils/deck';
 import { readingMinutesOf } from '../utils/reading';
 import { CONTENT_TYPE_LABEL, type ContentType } from '../utils/categories';
 import { blogGraph } from '../utils/jsonld';
@@ -40,7 +41,15 @@ const pickToSlug = (s: string) => {
 
 // Chronological latest is a permanent, non-editorial homepage surface. Muse's
 // hand-picked posts are kept separate so "new" can never mean "recommended".
-const latestPosts = all.slice(0, 3);
+const latestPosts = all.slice(0, 3).map((post, i) => {
+  const poetry = post.data.contentType === 'poetry';
+  const opening = post.body.trim().split(/\r?\n\s*\r?\n/)[0];
+  const stanza = opening.split(/\r?\n/).slice(0, 5).map(bodyText).join('\n');
+  const excerpt = poetry && stanza && stanza.length <= 240
+    ? stanza
+    : metaDescription(null, i === 0 || !bodyText(opening) ? post.body : opening, i === 0 ? 275 : 155);
+  return { post, excerpt, poetry };
+});
 const musePostSlugs = (picks.latest?.length ? picks.latest.map(pickToSlug).filter(Boolean) as string[]
   : all.slice(3, 8).map(slugOf));
 
@@ -102,6 +111,8 @@ const pair = (picks.pair ?? []).flatMap(({ slug, quote }) => {
   return post?.body.includes(quote) ? [{ post, quote }] : [];
 });
 
+const showPair = !startHereItems.length && pair.length === 2;
+
 // ── Lines through the archive: posts per thread per year ──
 // Every thread's posts bucketed by year on a true, linear axis, so the reader sees
 // when each one ran, where it peaked, and what came back after the quiet years.
@@ -120,47 +131,28 @@ const quietYears = archiveYears.filter((y) => y.count === 0).map((y) => y.year);
 const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsFor(p)]));
 ---
 <Layout wide title="Hologram Thoughts — an archive of attention by Matthew Williamson" description={`${all.length} essays, stories and poems from ${Math.min(...yearsWithPosts)}–${Math.max(...yearsWithPosts)} on consciousness, Buddhist practice, fatherhood, mythology, code and the strange edges of culture — connected by recurring threads.`} jsonLd={blogGraph({ posts: all.slice(0, 12).map((p) => ({ title: p.data.title, url: `https://hologramthoughts.com/blog/${slugOf(p)}/`, datePublished: p.data.pubDate.toISOString() })) })}>
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="byline">Matthew Williamson <span> / </span> {firstYear}–{lastYear}</p>
-      <h1 id="home-title">An archive<br/><em>of attention.</em></h1>
-      <p class="intro">Essays, stories, and poems on consciousness, Buddhist practice, fatherhood, and code.</p>
-      <div class="actions">
-        <a href={urlOf(latestPosts[0])}>Read the latest →</a>
-        <a href="#understory">Follow a thread ↓</a>
-      </div>
-    </div>
+  <section class:list={['home-hero', { paired: showPair }]} aria-labelledby="home-title">
+    <h1 id="home-title"><span class="visually-hidden">Hologram Thoughts by </span>Matthew Williamson</h1>
+    {showPair && <HomePassage {...pair[0]} />}
     <ArchiveSky posts={all} />
+    {showPair && <HomePassage {...pair[1]} />}
   </section>
 
   <section class="latest" id="latest" aria-labelledby="latest-title">
     <header><h2 id="latest-title">Latest writing</h2><a href="/archive/">All {all.length} pieces →</a></header>
     <div class="recent">
-      {latestPosts.map(post => (
+      {latestPosts.map(({ post, excerpt, poetry }) => (
         <a href={urlOf(post)}>
           <span>
             <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
             · {CONTENT_TYPE_LABEL[(post.data.contentType ?? 'reflection') as ContentType]} · {readingMinutesOf(post.body)} min
           </span>
           <h3>{post.data.title}</h3>
-          <p>{metaDescription(post.data.description, post.body, 144)}</p>
+          <p class:list={{ poetry }}>{excerpt}</p>
         </a>
       ))}
     </div>
   </section>
-
-  {startHereItems.length === 0 && pair.length === 2 && (
-    <section class="pair" aria-labelledby="pair-title">
-      <h2 id="pair-title">Then &amp; now</h2>
-      {pair.map(({ post, quote }) => (
-        <a href={urlOf(post)}>
-          <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.getUTCFullYear()}</time>
-          <blockquote>“{quote}”</blockquote>
-          <span>{post.data.title} →</span>
-        </a>
-      ))}
-    </section>
-  )}
 
   {startHereItems.length > 0 && (
     <section class="start-here" aria-labelledby="start-title">
@@ -172,53 +164,19 @@ const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsF
   )}
 
   <section class="year-doorway" aria-labelledby="years-title">
-    <div class="year-intro">
-      <p class="section-kicker">Twenty years in the archive</p>
-      <h2 id="years-title">Find the year you remember.</h2>
-      <p>Choose a year to see what I was writing then.</p>
+    <h2 id="years-title">Writing by year</h2>
+    <div class="year-rail">
+      {archiveYears.slice().reverse().map(({ year, count }) => count ? (
+        <a href={`/archive/?year=${year}`} aria-label={`${year}, ${count} ${count === 1 ? 'post' : 'posts'}`}>
+          <span>{count}</span>
+          <i style={`--density:${count / maxYearCount}`}></i>
+          {year}
+        </a>
+      ) : (
+        <span aria-label={`${year}, no posts`}>{year}</span>
+      ))}
     </div>
-    <div class="year-rail-shell">
-      <div class="year-rail" aria-label="Browse archive by year" data-year-rail>
-        {archiveYears.map(({ year, count }) => count > 0 ? (
-          <a href={`/archive/#year-${year}`} class="year-link">
-            <span class="year-value">{year}</span>
-            <span class="year-bar" style={`--year-density:${count / maxYearCount}`}></span>
-            <span class="year-count">{count} {count === 1 ? 'post' : 'posts'}</span>
-          </a>
-        ) : (
-          <span class="year-link is-quiet" aria-label={`${year}: no posts`}>
-            <span class="year-value">{year}</span>
-            <span class="year-bar"></span>
-            <span class="year-count">quiet</span>
-          </span>
-        ))}
-      </div>
-      <button class="year-scroll-cue" type="button" data-year-scroll aria-label="Show earlier archive years">
-        <span>earlier</span>
-        <b aria-hidden="true">→</b>
-      </button>
-    </div>
-    <a class="browse-archive" href="/archive/">Browse the complete chronology <span aria-hidden="true">→</span></a>
   </section>
-
-  <script>
-    const rail = document.querySelector<HTMLElement>('[data-year-rail]');
-    const cue = document.querySelector<HTMLButtonElement>('[data-year-scroll]');
-    if (rail && cue) {
-      const updateCue = () => {
-        const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
-        cue.classList.toggle('is-hidden', atEnd);
-      };
-      cue.addEventListener('click', () => {
-        rail.scrollBy({
-          left: Math.max(280, rail.clientWidth * 0.72),
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        });
-      });
-      rail.addEventListener('scroll', updateCue, { passive: true });
-      updateCue();
-    }
-  </script>
 
   <MuseHighlight
     postSlugs={musePostSlugs}
@@ -244,40 +202,33 @@ const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsF
 <style>
   .home-hero {
     display: grid;
-    grid-template-columns: 44% 56%;
     align-items: center;
-    padding: var(--space-m) 0 var(--space-xl);
+    grid-template-columns: minmax(0, 35rem);
+    justify-content: center;
+    gap: var(--space-m) 2%;
+    padding: var(--space-l) 0 var(--space-xl);
   }
-  .byline, .recent span, .latest header a {
-    font: var(--step--1) var(--font-mono);
-    color: var(--color-cyan);
-  }
-  .byline span { color: var(--color-magenta); margin-inline: .25rem; }
-  h1 { margin: var(--space-m) 0; font: 400 clamp(3rem, 7.45vw, 5.8rem)/.97 var(--font-display); letter-spacing: -.06em; }
-  h1 em { color: var(--color-magenta); }
-  .intro { max-width: 24rem; margin: 0; font: var(--step-1)/1.42 var(--font-body); color: var(--color-ink-soft); }
-  .actions { display: flex; gap: var(--space-m); align-items: center; margin-top: var(--space-l); flex-wrap: wrap; }
-  .actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-cyan); font: 500 1rem var(--font-ui); text-decoration: none; }
-  .actions a:first-child { background: var(--color-cyan); color: var(--color-bg); border-radius: 6px; padding: 0 var(--space-s); }
-  .actions a:first-child:hover { background: var(--color-ink); }
-  .actions a:last-child:hover, .latest header a:hover { text-decoration: underline; }
+  .paired { grid-template-columns: 28% 40% 28%; }
+  h1 { grid-column: 1/-1; margin: 0; color: var(--color-cyan); font: 400 var(--step-2) var(--font-display); text-align: center; }
   .latest { border-block: 1px solid var(--color-border-strong); padding-block: var(--space-m) var(--space-l); }
   .latest header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-m); }
-  .latest h2 { font-size: var(--step-2); margin: 0; }
+  .latest h2, .year-doorway h2 { font-size: var(--step-2); margin: 0; }
   .latest a { text-decoration: none; }
-  .recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-l); }
-  .recent span { color: var(--color-ink-soft); font-size: var(--step--2); }
+  .latest header a { color: var(--color-cyan); font: var(--step--1) var(--font-mono); }
+  .recent { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-m) 7%; }
+  .recent a:first-child { grid-row: span 2; }
+  .recent a:last-child { border-top: 1px solid var(--color-border-strong); padding-top: var(--space-s); }
+  .recent span { color: var(--color-ink-soft); font: var(--step--2) var(--font-mono); }
   .recent time { color: var(--color-amber); }
   .recent h3 { margin: .6rem 0; font-size: var(--step-1); line-height: 1.15; text-wrap: balance; }
+  .recent a:first-child h3 { font: 400 clamp(2.3rem,4.3vw,4rem)/1.08 var(--font-display); letter-spacing: -.045em; }
   .recent a:hover h3 { color: var(--color-cyan); }
   .recent p { color: var(--color-ink-soft); font: 1.09rem/1.45 var(--font-body); margin: 0; }
-  @media (max-width: 800px) {
-    .home-hero { grid-template-columns: 1fr; gap: var(--space-s); padding-bottom: var(--space-m); }
-    .home-hero :global(figure) { width: min(100%, 32rem); margin: auto; }
-    h1 { font-size: clamp(3rem, 14vw, 5rem); margin: var(--space-s) 0; }
-    .intro { max-width: 32rem; }
-    .actions { gap: var(--space-s); margin-top: var(--space-s); }
-    .actions a { font-size: .92rem; }
+  .recent a:first-child p { font-size: var(--step-1); }
+  .recent .poetry { white-space: pre-line; }
+  @media (max-width: 850px) {
+    .home-hero { grid-template-columns: minmax(0, 32rem); gap: var(--space-s); padding: var(--space-xs) 0 var(--space-m); }
+    h1 { text-align: left; margin-left: var(--space-xs); }
     .recent { grid-template-columns: 1fr; gap: var(--space-m); }
     .latest header { margin-bottom: var(--space-s); }
   }
@@ -289,119 +240,31 @@ const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsF
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
-  .browse-archive {
-    display: inline-flex;
-    gap: 0.5rem;
-    margin-top: 0.8rem;
-    color: var(--color-cyan);
-    font: 0.75rem var(--font-mono);
-    text-decoration: none;
-  }
-
-  .year-doorway {
-    position: relative;
-    margin: clamp(3rem, 7vw, 6rem) 0;
-    padding: clamp(1.5rem, 4vw, 2.75rem);
-    background:
-      linear-gradient(115deg, color-mix(in oklch, var(--color-blue) 7%, transparent), transparent 42%),
-      color-mix(in oklch, var(--color-bg-soft) 56%, transparent);
-    border-block: 1px solid var(--color-border);
-  }
-  .year-intro { display: grid; grid-template-columns: minmax(14rem, 0.75fr) 1fr; gap: 0 3rem; align-items: end; margin-bottom: 1.5rem; }
-  .year-intro .section-kicker { grid-column: 1 / -1; }
-  .year-intro h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.65rem); }
-  .year-intro > p:last-child { margin: 0; max-width: 35rem; color: var(--color-ink-soft); }
-  .year-rail-shell { position: relative; }
+  .year-doorway { margin: var(--space-xl) 0; }
   .year-rail {
-    display: flex;
-    gap: 0.6rem;
-    overflow-x: auto;
-    padding: 0.4rem 7rem 0.8rem 0;
-    scrollbar-width: thin;
-    scroll-snap-type: x proximity;
-  }
-  .year-link {
-    flex: 0 0 5.3rem;
     display: grid;
-    grid-template-rows: auto 3rem auto;
-    gap: 0.35rem;
-    min-height: 88px;
-    padding: 0.65rem 0.7rem;
-    background: var(--tile-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-s);
-    box-shadow: var(--shadow-1);
-    color: var(--color-ink);
-    text-decoration: none;
-    scroll-snap-align: start;
+    grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
+    align-items: end;
+    gap: var(--space-s) 0;
+    margin-top: var(--space-s);
+    text-align: center;
+    font: var(--step--2) var(--font-mono);
+    color: var(--color-ink-faint);
   }
-  .year-value { color: var(--color-amber-bright); font: 0.76rem var(--font-mono); }
-  .year-bar {
-    align-self: end;
-    width: calc(12% + var(--year-density) * 88%);
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
-    box-shadow: 0 0 8px color-mix(in oklch, var(--color-cyan) 25%, transparent);
-    transition: width var(--dur-med) var(--ease-grow);
+  .year-rail a { display: grid; color: var(--color-cyan); text-decoration: none; }
+  .year-rail i { height: calc(.2rem + var(--density) * 4rem); width: 2px; background: currentColor; margin: .35rem auto; }
+  .year-rail a:hover { color: var(--color-amber); text-decoration: underline; }
+  @media (max-width: 1100px) {
+    .year-rail { grid-template-columns: repeat(7, 1fr); }
   }
-  .year-count { color: var(--color-ink-faint); font: 0.58rem var(--font-mono); }
-  .year-link:hover { border-color: var(--color-border-strong); background: color-mix(in oklch, var(--color-blue) 8%, var(--tile-bg)); }
-  .year-link:hover .year-bar { width: 100%; background: linear-gradient(90deg, var(--color-magenta), var(--color-cyan)); }
-  .year-scroll-cue {
-    position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0.4rem;
-    width: 7.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 0.15rem;
-    padding: 0 0.8rem 0 2.5rem;
-    border: 0;
-    background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--color-bg-soft) 92%, var(--color-bg)) 42%);
-    color: var(--color-cyan);
-    cursor: pointer;
-    font-family: var(--font-mono);
-    transition: opacity var(--dur-fast), visibility var(--dur-fast);
+  @media (max-width: 355px) {
+    .year-rail { grid-template-columns: repeat(5, 1fr); }
   }
-  .year-scroll-cue span {
-    color: var(--color-ink-soft);
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .year-scroll-cue b {
-    font-size: 1.35rem;
-    font-weight: 400;
-    line-height: 1;
-    animation: year-nudge 1.8s var(--ease-grow) 1s 3; /* says "more this way" three times, then rests */
-  }
-  .year-scroll-cue:hover b { color: var(--color-magenta); }
-  .year-scroll-cue.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  @keyframes year-nudge {
-    0%, 55%, 100% { transform: translateX(0); }
-    75% { transform: translateX(5px); }
-  }
-
-  .pair { margin-top: var(--space-xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m) var(--space-xl); }
-  .pair h2 { grid-column: 1 / -1; font-size: var(--step-2); margin: 0; }
-  .pair a { text-decoration: none; display: flex; flex-direction: column; align-items: start; }
-  .pair time { display: flex; align-items: center; gap: var(--space-s); width: 100%; color: var(--color-amber); font: var(--step--1) var(--font-mono); }
-  .pair time::after { content: ""; height: 1px; flex: 1; background: var(--color-border-strong); }
-  .pair blockquote { margin: var(--space-s) 0; color: var(--color-ink); font: italic var(--step-2)/1.3 var(--font-display); text-wrap: balance; }
-  .pair span { margin-top: auto; font: var(--step--1) var(--font-mono); color: var(--color-cyan); }
-  .pair a:hover span { text-decoration: underline; }
-  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
   .start-here { margin: var(--space-l) 0 var(--space-xl); }
   .start-here .section-label h2 { font-family: var(--font-mono); font-weight: 500; }
   .start-here ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
   @media (max-width: 1000px) { .start-here ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .start-here ul { grid-template-columns: 1fr; } }
-  .year-link.is-quiet { opacity: 0.4; border-style: dashed; background: transparent; box-shadow: none; }
-  .year-link.is-quiet .year-value { color: var(--color-ink-faint); }
-  .year-link.is-quiet .year-bar { width: 12%; background: var(--color-border-strong); box-shadow: none; }
   .map-exit { margin: var(--space-s) 0 0; text-align: center; }
   .map-exit a { color: var(--color-cyan); font: var(--step--2) var(--font-mono); text-decoration: none; }
   .map-exit a:hover { color: var(--color-magenta); }
@@ -429,10 +292,4 @@ const themeIdsByPostSlug = Object.fromEntries(all.map(p => [slugOf(p), themeIdsF
   .understory-heading h2 { margin: 0.25rem 0 0; font-size: clamp(2rem, 4vw, 3.25rem); }
   .understory-heading > p:last-child { margin: 0.85rem 0 0; color: var(--color-ink-soft); font-size: 0.95rem; }
 
-  @media (max-width: 620px) {
-    .year-doorway { margin-inline: -1.25rem; padding-inline: 1.25rem; }
-    .year-intro { grid-template-columns: 1fr; gap: 0.6rem; }
-    .year-intro .section-kicker { grid-column: auto; }
-    .year-link { flex-basis: 4.9rem; }
-  }
 </style>

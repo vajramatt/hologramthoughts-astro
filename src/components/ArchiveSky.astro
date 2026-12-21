@@ -3,22 +3,36 @@ import { urlOf, type Post } from '../utils/posts';
 
 interface Props { posts: Post[] }
 const { posts } = Astro.props;
-// Keep the sky identical across builds. Keep stars clear of the disc and mountains.
+// publishedPosts is newest first. Mix elapsed time with publication order
+// so quiet years leave gaps and even same-day posts get distinct positions.
+const chronological = [...posts].reverse();
+const start = chronological[0].data.pubDate.valueOf();
+const duration = chronological.at(-1)!.data.pubDate.valueOf() - start;
 let seed = 2006;
 const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const positions: { x: number; y: number }[] = [];
-const stars = posts.map((post) => {
-  let x: number, y: number;
-  let attempts = 0;
-  do {
-    x = Math.round(42 + random() * 556);
-    y = Math.round(20 + random() * (208 - Math.abs(x - 320) * 0.34));
-  } while (Math.hypot(x - 355, y - 159) < 83 ||
-    (++attempts < 40 && positions.some(p => Math.hypot(x - p.x, y - p.y) < 8)));
+const stars = chronological.map((post, i) => {
+  const elapsed = (post.data.pubDate.valueOf() - start) / (duration || 1);
+  const rank = i / Math.max(1, posts.length - 1);
+  const x = +(50 + 540 * (0.38 * elapsed + 0.62 * rank)).toFixed(2);
+  const ceiling = 205 - Math.abs(x - 320) * 0.34;
+  const discEdge = 159 - Math.sqrt(Math.max(0, 85 ** 2 - (x - 355) ** 2));
+  const limit = Math.abs(x - 355) < 85 ? Math.min(ceiling, discEdge) : ceiling;
+  const nearby = positions.filter(p => x - p.x < 10);
+  let y = 0, best = -1;
+  for (let attempt = 0; attempt < 24; attempt++) {
+    const candidate = Math.round(20 + random() * (limit - 20));
+    const clearance = Math.min(...nearby.map(p => Math.hypot(x - p.x, candidate - p.y)));
+    if (clearance > best) {
+      best = clearance;
+      y = candidate;
+    }
+    if (best >= 10) break;
+  }
   positions.push({ x, y });
-  return { x, y, r: (0.6 + random() ** 3 * 1.65).toFixed(1), post };
+  return { x, y, r: (1 + random() ** 3 * 1.75).toFixed(1), post };
 });
-const initial = Math.floor(stars.length * 0.24);
+const initial = Math.floor(stars.length / 2);
 const pick = posts[initial];
 const ridges = [
   'M0 204L43 181 85 218 103 213 126 220 183 190 204 205 219 202 276 240 310 229 353 248 412 207 429 211 470 175 519 207 587 164 640 192',
@@ -83,15 +97,15 @@ const ripples = Array.from({ length: 160 }, () => {
     </g>
   </svg>
   <figcaption>
-    <p class="visually-hidden">Each star represents one of {posts.length} posts. Browse by date or shuffle.</p>
+    <p class="visually-hidden">Each star represents one of {posts.length} posts. Oldest on the left, newest on the right.</p>
     <div aria-live="polite" aria-atomic="true">
       <span>Pick a star · <time>{pick.data.pubDate.getUTCFullYear()}</time></span>
       <a href={urlOf(pick)}>{pick.data.title} ↗</a>
     </div>
     <div class="controls" hidden>
-      <button type="button" aria-label="Newer post">←</button>
+      <button type="button" aria-label="Older post">←</button>
       <button type="button" aria-label="Shuffle posts">Shuffle</button>
-      <button type="button" aria-label="Older post">→</button>
+      <button type="button" aria-label="Newer post">→</button>
     </div>
   </figcaption>
 </figure>
@@ -100,12 +114,14 @@ const ripples = Array.from({ length: 160 }, () => {
   const sky = document.querySelector<SVGSVGElement>('[data-sky]')!;
   const caption = sky.nextElementSibling!;
   const controls = caption.querySelector<HTMLElement>('.controls')!;
-  const [newer, shuffle, older] = controls.querySelectorAll('button');
+  const [older, shuffle, newer] = controls.querySelectorAll('button');
   const stars = [...sky.querySelectorAll<SVGCircleElement>('[data-star]')];
   const marker = sky.querySelector('[data-marker]')!;
   const link = caption.querySelector('a')!;
 
+  let current = stars.findIndex(s => s.dataset.url === link.getAttribute('href'));
   function select(star: SVGCircleElement) {
+    current = stars.indexOf(star);
     marker.setAttribute('transform', `translate(${star.cx.baseVal.value} ${star.cy.baseVal.value})`);
     link.href = star.dataset.url!;
     link.textContent = star.dataset.title + ' ↗';
@@ -115,15 +131,18 @@ const ripples = Array.from({ length: 160 }, () => {
   if (stars.length > 1) {
     controls.hidden = false;
     function step(delta: number) {
-      const index = stars.findIndex(s => s.dataset.url === link.getAttribute('href'));
-      select(stars[(index + delta + stars.length) % stars.length]);
+      select(stars[(current + delta + stars.length) % stars.length]);
     }
-    newer.onclick = () => step(-1);
-    older.onclick = () => step(1);
+    older.onclick = () => step(-1);
+    newer.onclick = () => step(1);
     shuffle.onclick = () => {
-      const choices = stars.filter(s => s.dataset.url !== link.getAttribute('href'));
+      const choices = stars.filter(s => s !== stars[current]);
       select(choices[Math.floor(Math.random() * choices.length)]);
     };
+    controls.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+    });
     sky.addEventListener('click', (event) => {
       const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(sky.getScreenCTM()!.inverse());
       const distance = (s: SVGCircleElement) => Math.hypot(point.x - s.cx.baseVal.value, point.y - s.cy.baseVal.value);
@@ -133,7 +152,7 @@ const ripples = Array.from({ length: 160 }, () => {
 </script>
 
 <style>
-  figure { margin: 0; min-width: 0; }
+  figure { container-type: inline-size; margin: 0; min-width: 0; }
   svg { width: 100%; cursor: crosshair; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
   [data-star] { fill: var(--color-ink); }
   [data-star]:nth-child(3n) { fill: var(--color-cyan); }
@@ -145,5 +164,10 @@ const ripples = Array.from({ length: 160 }, () => {
   .controls:not([hidden]) { display: flex; align-items: center; }
   button { min-width: 44px; flex: none; color: var(--color-ink-soft); font: var(--step--2) var(--font-mono); cursor: pointer; min-height: 44px; }
   button:first-child, button:last-child { font-size: var(--step-0); color: var(--color-cyan); }
-  @media(max-width: 700px) { figcaption { margin: 0; } }
+  @container (max-width: 28rem) {
+    figcaption { margin: 0; gap: var(--space-xs); }
+  }
+  @container (max-width: 19rem) {
+    figcaption { flex-direction: column; align-items: start; }
+  }
 </style>
