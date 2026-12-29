@@ -13,7 +13,7 @@ contentType: reflection
 
 Great Owl I call to you to lead the great totems. I place you in the Northwest and charge you with guarding us all. You are, like all totems, outside of time and space.
 
-Great Stag I place you in the Northeast and charge you with guarding us all. You are unerring in you lead and protection.
+Great Stag I place you in the Northeast and charge you with guarding us all. You are unerring in your lead and protection.
 
 Great Bear I place you in the Southeast and charge you with guarding us all. You are good, strong medicine.
 
