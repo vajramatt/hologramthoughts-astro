@@ -1,0 +1,20 @@
+{
+  "slug": "open-the-door",
+  "themeIds": [
+    "spirituality"
+  ],
+  "related": [
+    {
+      "slug": "all-of-it-is-true",
+      "rationale": "Names the powers at the door: Anubis with feather and scale, Legba at the gate."
+    },
+    {
+      "slug": "the-feys-whisper",
+      "rationale": "Answers the call with a steed, a drum, and a night among the fey."
+    },
+    {
+      "slug": "magic-words",
+      "rationale": "Pins down how a spell works: words charged by the will of whoever speaks them."
+    }
+  ]
+}
