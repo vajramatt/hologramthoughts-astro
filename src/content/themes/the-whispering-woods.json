@@ -1,0 +1,20 @@
+{
+  "slug": "the-whispering-woods",
+  "themeIds": [
+    "nature"
+  ],
+  "related": [
+    {
+      "slug": "a-look-at-amber",
+      "rationale": "Names the source: Zelazny's Amber novels, first read in junior high and loved immediately."
+    },
+    {
+      "slug": "tree-mountain-valley-and-cloud",
+      "rationale": "Gives a tree the leading role, calling through the night for his missing Cloud."
+    },
+    {
+      "slug": "dragonfly-magic",
+      "rationale": "Swaps the fairy tale for a true story: a daughter chants and dragonflies come down."
+    }
+  ]
+}
