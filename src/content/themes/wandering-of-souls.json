@@ -1,0 +1,22 @@
+{
+  "slug": "wandering-of-souls",
+  "themeIds": [
+    "spirituality",
+    "existential-crisis",
+    "consciousness"
+  ],
+  "related": [
+    {
+      "slug": "ideas-that-drive-us",
+      "rationale": "Names the inheritance in 2007: Roman Catholicism and the Marine Corps, both credited with changing him."
+    },
+    {
+      "slug": "dreams-of-church-revelations-and-bhagavan-das",
+      "rationale": "Returns to the childhood parish in a dream, where an old parishioner says it's time."
+    },
+    {
+      "slug": "statement-of-faith",
+      "rationale": "Answers the drill instructor's silence with eternal souls and a divine that appears anywhere."
+    }
+  ]
+}
