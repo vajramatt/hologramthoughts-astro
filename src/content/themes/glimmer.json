@@ -1,0 +1,22 @@
+{
+  "slug": "glimmer",
+  "themeIds": [
+    "female-empowerment",
+    "nature-worship",
+    "spirituality"
+  ],
+  "related": [
+    {
+      "slug": "out-of-the-ashes",
+      "rationale": "Lets her wake: Kali rises after an eon to a name lost to the ages."
+    },
+    {
+      "slug": "the-dreamer-awakens",
+      "rationale": "Turns the sleeper around: a thousand years of rust, broken by a child's small hand."
+    },
+    {
+      "slug": "twilight",
+      "rationale": "Answers from the forgotten ones, who are still listening and never left."
+    }
+  ]
+}
