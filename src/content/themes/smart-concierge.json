@@ -1,0 +1,20 @@
+{
+  "slug": "smart-concierge",
+  "themeIds": [
+    "artificial-intelligence"
+  ],
+  "related": [
+    {
+      "slug": "google-in-2011",
+      "rationale": "Predicts the listening assistant in 2008: mention a movie aloud and Google Listen answers."
+    },
+    {
+      "slug": "buddhist-robots",
+      "rationale": "Asks the older question: is the helper at your side an appliance or a friend?"
+    },
+    {
+      "slug": "avatar-liberation-front",
+      "rationale": "Reverses the avatar: a mask a person wears online, from EverQuest onward."
+    }
+  ]
+}
