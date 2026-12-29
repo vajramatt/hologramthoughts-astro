@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import tailwind from '@tailwindcss/vite';
 import { remarkReadingTime } from './src/utils/reading-time.mjs';
 import { remarkEnhanceFrontmatter } from './src/utils/enhance-frontmatter.mjs';
@@ -36,11 +37,18 @@ export default defineConfig({
       return item;
     },
   }), svelte(), mdx(), emitThemeIndex()],
-  vite: { plugins: [tailwind()] },
+  // Keep HTML whitespace rules: the 'jsx' default drops spaces between inline elements.
+  compressHTML: true,
+  vite: {
+    plugins: [tailwind()],
+    // Keep vendor prefixes (e.g. -webkit-backdrop-filter) for Safari before 18.
+    build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] },
+  },
   devToolbar: {
     enabled: false
   },
   markdown: {
+    processor: unified({
     remarkPlugins: [
       remarkReadingTime,
       remarkEnhanceFrontmatter,
@@ -75,5 +83,6 @@ export default defineConfig({
         keepBackground: false
       }]
     ]
+    })
   }
 });

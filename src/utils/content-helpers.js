@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getEnhancedPosts() {
   const posts = await getCollection('blog');
@@ -6,7 +6,7 @@ export async function getEnhancedPosts() {
   // Render all posts to get enhanced frontmatter
   const enhancedPosts = await Promise.all(
     posts.map(async (post) => {
-      const { remarkPluginFrontmatter } = await post.render();
+      const { remarkPluginFrontmatter } = await render(post);
       return {
         ...post,
         ...remarkPluginFrontmatter,

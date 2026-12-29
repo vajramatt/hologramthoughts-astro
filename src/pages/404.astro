@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const slugOf = (post: any) => post.slug ?? post.data.slug ?? post.id.replace(/\.md$/, '');
+const slugOf = (post: any) => post.id;
 const currentYear = new Date().getUTCFullYear();
 const latest = allPosts[0];
 const latestSlug = slugOf(latest);

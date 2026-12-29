@@ -9,8 +9,8 @@ function timeline() {
   ].join('\n\n')).join('\n\n');
 }
 
-export function agentProse({ id, body }: Pick<Post, 'id' | 'body'>) {
-  if (!id.endsWith('.mdx')) return body.trim();
+export function agentProse({ filePath, body = '' }: Pick<Post, 'filePath' | 'body'>) {
+  if (!filePath?.endsWith('.mdx')) return body.trim();
   return body
     .replace(/^(import|export)\s.*$/gm, '')
     .replace(/<PantheonTimeline\b[^>]*\/>/g, timeline)

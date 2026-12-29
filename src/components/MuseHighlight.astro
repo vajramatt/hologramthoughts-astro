@@ -11,19 +11,11 @@ interface Props {
   featuredNote?: string | null;
 }
 const { postSlugs, activeThemes, stories, themeIdsBySlug, featuredNote = null } = Astro.props;
-import { getCollection } from 'astro:content';
+import { publishedPosts, slugIndex, routeSlug } from '../utils/posts';
 import ThemeChip from './ThemeChip.astro';
 import taxonomy from '../content/themes/taxonomy.json';
 const themeName = new Map<string, string>((taxonomy as any).themes.map((t: any) => [t.id, t.name]));
-const all = await getCollection('blog', ({ data }) => !data.draft);
-// Multi-key index: frontmatter slug, astro slug, id base
-const bySlug = new Map<string, any>();
-for (const p of all) {
-  const idBase = p.id.replace(/\.md$/, '');
-  if (p.data.slug) bySlug.set(p.data.slug, p);
-  if ((p as any).slug) bySlug.set((p as any).slug, p);
-  bySlug.set(idBase, p);
-}
+const bySlug = slugIndex(await publishedPosts());
 
 const resurfaced = postSlugs.map(s => bySlug.get(s)).filter(Boolean);
 const lead = resurfaced[0];
@@ -51,7 +43,7 @@ const supporting = resurfaced.slice(1, 3);
     <section class="muse-lead" aria-labelledby="resurfaced-title">
       <p class="column-label">Resurfaced</p>
       {lead ? (() => {
-        const urlSlug = (lead as any).slug ?? lead.id.replace(/\.md$/, '');
+        const urlSlug = routeSlug(lead);
         const ids = (themeIdsBySlug[urlSlug] ?? []).slice(0, 3);
         return (
           <article>
@@ -71,7 +63,7 @@ const supporting = resurfaced.slice(1, 3);
       {supporting.length > 0 && (
         <ul class="supporting-posts">
           {supporting.map((post: any) => {
-            const urlSlug = post.slug ?? post.id.replace(/\.md$/, '');
+            const urlSlug = routeSlug(post);
             return (
               <li>
                 <a href={`/blog/${urlSlug}/`}>

@@ -1,15 +1,3 @@
-interface Env {
-  ASSETS: {
-    fetch(request: Request): Promise<Response>;
-  };
-}
-
-type PagesFunction = (context: {
-  request: Request;
-  env: Env;
-  next: () => Promise<Response>;
-}) => Promise<Response>;
-
 function prefersMarkdown(accept: string) {
   let html = 0, markdown = 0;
   for (const range of accept.toLowerCase().split(',')) {

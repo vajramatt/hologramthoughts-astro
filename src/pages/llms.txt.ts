@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
   const series = [...new Set(posts.map((p) => p.data.series).filter(Boolean))] as string[];
   const md = (p: (typeof posts)[number]) => `${SITE}${urlOf(p)}index.md`;
   const line = (p: (typeof posts)[number]) =>
-    `- [${p.data.title}](${md(p)}): ${p.data.pubDate.getUTCFullYear()}, ${p.data.contentType ?? 'reflection'}. ${metaDescription(p.data.description, p.body, 140)}`;
+    `- [${p.data.title}](${md(p)}): ${p.data.pubDate.getUTCFullYear()}, ${p.data.contentType ?? 'reflection'}. ${metaDescription(p.data.description, p.body ?? '', 140)}`;
 
   const out = [
     '# Hologram Thoughts',

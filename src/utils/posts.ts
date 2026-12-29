@@ -1,6 +1,6 @@
 // Shared post helpers for .astro pages and endpoints. Centralises the
 // three-slug dance described in CLAUDE.md §11:
-//   - URLs always use Astro's `post.slug` (matches getStaticPaths)
+//   - URLs always use Astro's `post.id` (frontmatter slug, else slugified filename)
 //   - Muse sidecars are keyed by `data.slug ?? filename-base`
 import { getCollection, type CollectionEntry } from 'astro:content';
 import taxonomy from '../content/themes/taxonomy.json';
@@ -19,8 +19,9 @@ for (const [path, mod] of Object.entries(sidecarModules)) {
 export const themes: Theme[] = (taxonomy as any).themes;
 export const themeById = new Map<string, Theme>(themes.map((t) => [t.id, t]));
 
-export const idBase = (p: Post) => p.id.replace(/\.mdx?$/, '');
-export const routeSlug = (p: Post) => (p as any).slug ?? idBase(p);
+/** Source filename without its extension. */
+export const idBase = (p: Post) => p.filePath!.split('/').pop()!.replace(/\.mdx?$/, '');
+export const routeSlug = (p: Post) => p.id;
 export const urlOf = (p: Post) => `/blog/${routeSlug(p)}/`;
 export const sidecarKey = (p: Post) => p.data.slug ?? routeSlug(p);
 
@@ -55,7 +56,7 @@ export function slugIndex(posts: Post[]): Map<string, Post> {
   const m = new Map<string, Post>();
   for (const p of posts) {
     m.set(idBase(p), p);
-    if ((p as any).slug) m.set((p as any).slug, p);
+    m.set(p.id, p);
     if (p.data.slug) m.set(p.data.slug, p);
   }
   return m;

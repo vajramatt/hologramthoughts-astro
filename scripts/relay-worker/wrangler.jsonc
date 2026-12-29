@@ -1,0 +1,20 @@
+// Muse build-time relay Worker.
+// Local-only. Never deployed. Exists so node build scripts can call
+// Workers AI via the [ai] binding (using `wrangler dev` OAuth) instead
+// of requiring a CF_API_TOKEN for REST calls.
+//
+// Keep this file as .jsonc: Wrangler searches parent folders for .jsonc before
+// it considers a local .toml, so a .toml here would load the root Pages config.
+//
+// Usage:
+//   npm run muse:relay
+//   # in another terminal:
+//   npm run build:tag
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "muse-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" }
+}

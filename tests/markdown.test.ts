@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { onRequest } from '../functions/_middleware';
+import routes from '../public/_routes.json';
 
 function read(path: string, accept = '*/*', method = 'GET', missing = false) {
   return onRequest({
@@ -28,11 +29,29 @@ test('direct Markdown gets correct media type and HEAD returns no body', async (
   expect((await read('', 'text/markdown', 'HEAD')).body).toBeNull();
 });
 
+test('unrelated paths and non-read methods pass through untouched', async () => {
+  const passthrough = new Response('next');
+  const call = (path: string, method = 'GET') => onRequest({
+    request: new Request('https://hologramthoughts.com' + path, { headers: { accept: 'text/markdown' }, method }),
+    env: { ASSETS: { fetch: async () => { throw new Error('unexpected asset fetch'); } } },
+    next: async () => passthrough,
+  });
+  expect(await call('/themes/?format=md')).toBe(passthrough);
+  expect(await call('/blog/test/', 'POST')).toBe(passthrough);
+});
+
+test('_routes.json invokes the Function for every path it handles, and not for assets', () => {
+  const invoked = (path: string) => routes.include.some(rule =>
+    rule.endsWith('*') ? path.startsWith(rule.slice(0, -1)) : path === rule);
+  for (const path of ['/blog/test', '/blog/test/', '/blog/test/index.md', '/agent-index.md']) expect(invoked(path)).toBe(true);
+  for (const path of ['/', '/_astro/page.css', '/themes/', '/og-image.png']) expect(invoked(path)).toBe(false);
+});
+
 test('timeline entries survive MDX conversion without changing plain Markdown', async () => {
   const { agentProse } = await import('../src/utils/agent-prose');
   const body = 'import Timeline from "chart";\n\n<PantheonTimeline client:visible />';
-  expect(agentProse({ id: 'example.md', body })).toBe(body);
-  const text = agentProse({ id: 'example.mdx', body });
+  expect(agentProse({ filePath: 'example.md', body })).toBe(body);
+  const text = agentProse({ filePath: 'example.mdx', body });
   expect(text).toContain('### Indra');
   expect(text).toContain('Rigveda');
   expect(text).not.toContain('import Timeline');

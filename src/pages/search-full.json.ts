@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
     categories: p.data.categories ?? [],
     tags: p.data.tags ?? [],
     description: p.data.description ?? '',
-    content: bodyText(p.body.replace(/^(import|export)\s.*$/gm, '')),
+    content: bodyText((p.body ?? '').replace(/^(import|export)\s.*$/gm, '')),
     date: p.data.pubDate.toISOString(),
     year: p.data.pubDate.getUTCFullYear(),
     type: p.data.contentType ?? 'reflection',

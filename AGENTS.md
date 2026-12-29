@@ -10,15 +10,17 @@ Three faces: the reader UX; the Muse editorial layer (themes, blurbs, syntheses,
 
 ## Stack
 
-Astro 5 (static SSG), Svelte 5 islands, Tailwind 4 (`@tailwindcss/vite`) + custom tokens, Vitest. Content in `src/content/blog/` (Zod schema `src/content/config.ts`). Pages Function `functions/_middleware.ts`. Build-time LLM: Workers AI via a local relay Worker (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`, embeddings `@cf/baai/bge-base-en-v1.5`). Fonts: Spectral / Newsreader / Inter Tight / JetBrains Mono. No secrets (relay uses `wrangler login` OAuth).
+Astro 7 (static SSG; Markdown stays on the remark/rehype pipeline via `unified()`), Svelte 5 islands, Tailwind 4 (`@tailwindcss/vite`) + custom tokens, Vitest. Content in `src/content/blog/` (Zod schema `src/content.config.ts`). Pages Function `functions/_middleware.ts`. Build-time LLM: Workers AI via a local relay Worker (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`, embeddings `@cf/baai/bge-base-en-v1.5`). Fonts: Spectral / Newsreader / Inter Tight / JetBrains Mono. No secrets (relay uses `wrangler login` OAuth).
 
 ## Commands
 
 ```sh
 npm run dev            # astro dev (localhost:4321)
 npm test               # vitest run
+npm run check:functions # regenerate Function types, then type-check functions/
 npm run build          # astro build → dist/
 npm run preview        # astro preview
+npx wrangler pages dev # serve dist/ with middleware, _headers, _routes.json, _redirects
 npm run render:og      # public/og-image.svg → .png
 npm run render:icons   # favicon/touch/manifest PNGs
 
@@ -26,7 +28,7 @@ npm run render:icons   # favicon/touch/manifest PNGs
 npm run build && npx wrangler pages deploy ./dist --project-name=hologramthoughts --branch=main
 ```
 
-**Pushing does not deploy**: the Pages project has no Git integration; deploys are direct uploads. Cloudflare Web Analytics is injected at the edge: never add a beacon snippet. If `npx`/`node` are missing, `export PATH="/opt/homebrew/bin:$PATH"`.
+**Pushing does not deploy**: the Pages project has no Git integration; deploys are direct uploads. Cloudflare Web Analytics is injected at the edge: never add a beacon snippet. The Function runs only on paths in `public/_routes.json`: update it when middleware handles a new path. If `npx`/`node` are missing, `export PATH="/opt/homebrew/bin:$PATH"`.
 
 ## Muse pipeline (build-time only)
 
@@ -85,8 +87,8 @@ Use the project [Antialgorithm skill](.agents/skills/antialgorithm/SKILL.md) for
 
 ## Gotchas
 
-- **Three slugs:** `data.slug` (frontmatter, may be missing or malformed `slug: >-`), `p.slug` (Astro route), `p.id` (filename with `.md`). Sidecars key on `data.slug ?? filename`. Routes use `p.slug`. Any sidecar lookup must index all three keys (`slugIndex()`). Posts with empty frontmatter slug keep date-prefixed URLs.
-- **Never wrap a processed `<script>` in `{cond && (...)}`**: Astro 5 mis-emits them. Layout scripts are unconditional and key off page content.
+- **Three slugs:** `data.slug` (frontmatter, may be missing or malformed `slug: >-`), `p.id` (Astro route: frontmatter slug, else slugified filename), `idBase(p)` (filename without extension). Sidecars key on `data.slug ?? filename`. Routes use `p.id`. Any sidecar lookup must index all three keys (`slugIndex()`). Posts with empty frontmatter slug keep date-prefixed URLs.
+- **Never wrap a processed `<script>` in `{cond && (...)}`**: Astro 5 mis-emitted them. Layout scripts are unconditional and key off page content.
 - **No `ClientRouter` / view transitions**: served homepage HTML at blog URLs. Don't re-enable without fixing that and script re-binding.
 - **Deleted posts stay cached at the edge**: add the slug to `KILLED_SLUGS`.
 - **Raw HTML is an XSS sink.** The only sanctioned `set:html` is `src/pages/themes/[id].astro` rendering synthesis via `renderSynthesis()` (`src/utils/sanitize-synthesis.ts`, escapes everything, allow-lists same-site links; tests in `tests/sanitize-synthesis.test.ts`). Never `set:html`/`{@html}` Muse, LLM, or frontmatter content.

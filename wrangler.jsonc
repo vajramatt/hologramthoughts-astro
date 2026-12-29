@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hologramthoughts",
+  "pages_build_output_dir": "./dist",
+  // Keep at or below the runtime bundled with the pinned Wrangler, so local preview matches production.
+  "compatibility_date": "2026-12-17"
+}

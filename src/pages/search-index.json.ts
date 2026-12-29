@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
       y: p.data.contentType ?? 'reflection',
       c: p.data.categories,
       th: themeNamesFor(p),
-      x: metaDescription(p.data.description, p.body, 110),
+      x: metaDescription(p.data.description, p.body ?? '', 110),
       ...(p.data.series ? { s: p.data.series } : {}),
     })),
     ...themes

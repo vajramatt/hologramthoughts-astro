@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import ReadingSky from '../../components/ReadingSky.astro';
 import Layout from '../../layouts/Layout.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
@@ -30,7 +31,7 @@ export async function getStaticPaths() {
 }
 
 const { post, older, newer, seriesParts, entryNumber, archiveSize } = Astro.props;
-const { Content, remarkPluginFrontmatter, headings } = await post.render();
+const { Content, remarkPluginFrontmatter, headings } = await render(post);
 
 const SITE = 'https://hologramthoughts.com';
 const sidecar = sidecarFor(post);
