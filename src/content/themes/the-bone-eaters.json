@@ -1,0 +1,20 @@
+{
+  "slug": "the-bone-eaters",
+  "themeIds": [
+    "darkness-attraction"
+  ],
+  "related": [
+    {
+      "slug": "twilight",
+      "rationale": "Lets the creatures speak: shaped by human fear, drinking our energy down like milk."
+    },
+    {
+      "slug": "six-realms-and-the-six-paths-of-rebirth",
+      "rationale": "Finds the same craving in the Hungry Ghost Realm, and admits to having walked there."
+    },
+    {
+      "slug": "snowy-dream",
+      "rationale": "Moves the hunt outdoors, where something unseen paces a rider through the cedars."
+    }
+  ]
+}
